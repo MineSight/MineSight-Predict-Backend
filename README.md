@@ -3,6 +3,12 @@
 版本：`v0.3.0-algorithm-v0.1.2`  
 运行方式：本地独立实验后端，不访问主平台或正式数据库。
 
+GitHub 仓库（私有）：
+
+```text
+https://github.com/jackwelson656-crypto/MineSight-Predict-Backend
+```
+
 ## 算法对接
 
 已按《后端算法交付说明 v0.1.2》接入统一入口：
