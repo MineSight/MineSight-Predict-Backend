@@ -3,11 +3,13 @@
 版本：`v0.3.0-algorithm-v0.1.2`  
 运行方式：本地独立实验后端，不访问主平台或正式数据库。
 
-GitHub 仓库（私有）：
+GitHub 组织私有仓库：
 
 ```text
-https://github.com/jackwelson656-crypto/MineSight-Predict-Backend
+https://github.com/MineSight/MineSight-Predict-Backend
 ```
+
+组织 `MineSight` 的默认成员仓库权限为 `write`。新成员接受组织邀请后可读取、克隆、推送和维护该仓库。
 
 ## 算法对接
 

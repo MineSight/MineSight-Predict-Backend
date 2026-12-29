@@ -3,7 +3,7 @@
   "project": "MineSight-Predict",
   "component": "backend-and-dataset-database",
   "version": "0.3.0-algorithm-v0.1.2",
-  "generated_at": "2026-12-29T11:15:43+08:00",
+  "generated_at": "2026-12-29T17:21:37+08:00",
   "runtime": {
     "python": ">=3.11",
     "local_database": "SQLite",
@@ -99,8 +99,8 @@
     },
     {
       "path": "docs/打包交付给总负责人.md",
-      "bytes": 2655,
-      "sha256": "7163e583939e21e41550b7e8945674b7deddbd0e35501ae1cff1eec734ef658c"
+      "bytes": 2777,
+      "sha256": "5714ba7e10ae41cdfdbd436d0a5e59d6838dbf9abaa57ed72d6f58cbce787e68"
     },
     {
       "path": "docs/前端接口清单核对结果_v1.md",
@@ -154,8 +154,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 4079,
-      "sha256": "0bdd077902bb9fb51340eae6bbf3824911269fd732d5dee741f2e38a5ff69cb4"
+      "bytes": 4208,
+      "sha256": "323a07e698eab9c53d139acfed79007d06842889de2cb4c594720623eb4a50e7"
     },
     {
       "path": "requirements.lock.txt",
