@@ -1,0 +1,33 @@
+{
+  "modules": [
+    {
+      "id": "deformation_review",
+      "label": "围岩变形时序分析",
+      "available": true
+    },
+    {
+      "id": "evidence_agent",
+      "label": "证据核查",
+      "available": false,
+      "reason": "接口与算法尚未提供"
+    },
+    {
+      "id": "vehicle_retest",
+      "label": "小车复测",
+      "available": false,
+      "reason": "车辆与任务接口尚未提供"
+    },
+    {
+      "id": "detection_enhancement",
+      "label": "检测与增强",
+      "available": false,
+      "reason": "检测模型接口尚未提供"
+    },
+    {
+      "id": "geometric_retest",
+      "label": "几何复测",
+      "available": false,
+      "reason": "测绘数据接口尚未提供"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "api_version": "v1",
+  "schema_version": "predict.v1",
+  "software_version": "0.2.1",
+  "capabilities": {
+    "import_csv": true,
+    "sample_dataset": true,
+    "comparisons": true,
+    "export_json": true,
+    "export_comparison_md": true,
+    "async_runs": false,
+    "runs": true,
+    "trace": true
+  },
+  "limits": {
+    "max_upload_mb": 10
+  },
+  "compatibility": {
+    "frontend_contract": "v1",
+    "baseline_method": "disabled-pending-algorithm-owner",
+    "dual_parameters": "mapped-to-minesight-v0.1.0-see-method-note"
+  }
+}

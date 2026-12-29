@@ -1,0 +1,88 @@
+{
+  "schema": "minesight.backend-audit.v1",
+  "version": "0.3.0-algorithm-v0.1.2",
+  "integrity_check": "ok",
+  "foreign_key_violations": [],
+  "counts": {
+    "dataset": 1,
+    "observation": 305,
+    "analysis_run": 7,
+    "region_result": 15,
+    "trace_frame": 771,
+    "artifact": 2,
+    "method_definition": 4
+  },
+  "methods": [
+    {
+      "method_code": "sliding_window_rate_baseline",
+      "method_version": "baseline-0.1.0",
+      "is_enabled": true
+    },
+    {
+      "method_code": "velocity_increment_persistence",
+      "method_version": "dual-0.1.2",
+      "is_enabled": true
+    },
+    {
+      "method_code": "dual_ratio_persistence",
+      "method_version": "0.1.0",
+      "is_enabled": false
+    },
+    {
+      "method_code": "sliding_rate_threshold",
+      "method_version": "pending",
+      "is_enabled": false
+    }
+  ],
+  "runs": [
+    {
+      "run_id": "run_17a4a99df6c448458d71166cf0a16bde",
+      "method_code": "dual_ratio_persistence",
+      "method_version": "0.1.0",
+      "status": "completed",
+      "scope_region_id": null
+    },
+    {
+      "run_id": "run_e99afe463bfd4febb4b51d94cda2f4d1",
+      "method_code": "dual_ratio_persistence",
+      "method_version": "0.1.0",
+      "status": "completed",
+      "scope_region_id": null
+    },
+    {
+      "run_id": "PRED-001",
+      "method_code": "dual_ratio_persistence",
+      "method_version": "0.1.0",
+      "status": "completed",
+      "scope_region_id": "C"
+    },
+    {
+      "run_id": "PRED-002",
+      "method_code": "dual_ratio_persistence",
+      "method_version": "0.1.0",
+      "status": "completed",
+      "scope_region_id": "C"
+    },
+    {
+      "run_id": "PRED-003",
+      "method_code": "velocity_increment_persistence",
+      "method_version": "dual-0.1.2",
+      "status": "completed",
+      "scope_region_id": "C"
+    },
+    {
+      "run_id": "PRED-004",
+      "method_code": "sliding_window_rate_baseline",
+      "method_version": "baseline-0.1.0",
+      "status": "completed",
+      "scope_region_id": "C"
+    },
+    {
+      "run_id": "PRED-005",
+      "method_code": "velocity_increment_persistence",
+      "method_version": "dual-0.1.2",
+      "status": "completed",
+      "scope_region_id": "C"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "import_id": "imp_33a9261fe5c14ed6868eddc5a3ad0e6b",
+  "dataset_id": "ds_50188ba114bb4865859a51de74bc171a",
+  "row_count": 305,
+  "valid": 284,
+  "missing": 21,
+  "regions": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ]
+}

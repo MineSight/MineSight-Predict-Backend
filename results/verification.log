@@ -1,0 +1,18 @@
+All checks passed!
+Running automated API and database tests...
+............                                                             [100%]
+Running migration upgrade and downgrade checks...
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 9a418eb07c04, initial schema
+INFO  [alembic.runtime.migration] Running upgrade 9a418eb07c04 -> 7a28c4e8c000, frontend v1 compatibility
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running downgrade 7a28c4e8c000 -> 9a418eb07c04, frontend v1 compatibility
+INFO  [alembic.runtime.migration] Running downgrade 9a418eb07c04 -> , initial schema
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 9a418eb07c04, initial schema
+INFO  [alembic.runtime.migration] Running upgrade 9a418eb07c04 -> 7a28c4e8c000, frontend v1 compatibility
+
+VERIFICATION PASSED

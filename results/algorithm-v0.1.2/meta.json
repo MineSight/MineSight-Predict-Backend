@@ -1,0 +1,24 @@
+{
+  "api_version": "v1",
+  "schema_version": "predict.v1",
+  "software_version": "0.3.0",
+  "capabilities": {
+    "import_csv": true,
+    "sample_dataset": true,
+    "comparisons": true,
+    "export_json": true,
+    "export_comparison_md": true,
+    "async_runs": false,
+    "runs": true,
+    "trace": true
+  },
+  "limits": {
+    "max_upload_mb": 10
+  },
+  "compatibility": {
+    "frontend_contract": "v1",
+    "algorithm_version": "algorithm-adapter-0.1.2",
+    "baseline_method": "enabled-baseline-0.1.0",
+    "dual_method": "enabled-dual-0.1.2"
+  }
+}

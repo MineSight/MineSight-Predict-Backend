@@ -1,0 +1,59 @@
+{
+  "run_id": "PRED-001",
+  "dataset_id": "ds_50188ba114bb4865859a51de74bc171a",
+  "method_code": "dual_ratio_persistence",
+  "method_version": "0.1.0",
+  "parameters": {
+    "software_version": "0.1.0",
+    "short_window_minutes": 5.0,
+    "reference_window_minutes": 10.0,
+    "reference_lag_minutes": null,
+    "min_short_samples": 5,
+    "min_reference_samples": 6,
+    "rate_ratio_threshold": 1.4,
+    "increment_ratio_threshold": 1.4,
+    "persistence_points": 4,
+    "denominator_floor_mm_per_min": 0.05,
+    "denominator_policy": "max(reference, epsilon)",
+    "implementation": "minesight-v0.1.0-compatibility-mapping"
+  },
+  "as_of": "2025-12-31T17:00:00Z",
+  "as_of_text": "2026-01-01T01:00:00+08:00",
+  "algorithm_version": "0.1.0",
+  "status": "succeeded",
+  "error_code": null,
+  "error_message": null,
+  "created_at": "2026-12-27T13:10:47.16793Z",
+  "completed_at": "2026-12-27T13:10:47.178371Z",
+  "region_summary": [
+    {
+      "region_id": "C",
+      "status": "accelerating",
+      "candidate_at": "2026-01-01T00:35:00+08:00",
+      "confirmed_at": "2026-01-01T00:38:00+08:00"
+    }
+  ],
+  "method_id": "dual",
+  "method": "dual_criteria_persistence",
+  "region_id": "C",
+  "source": "simulation",
+  "final_status": "accelerating",
+  "candidate_index": 35,
+  "confirmed_index": 38,
+  "candidate_at": "2026-01-01T00:35:00+08:00",
+  "confirmed_at": "2026-01-01T00:38:00+08:00",
+  "generated_at": "2026-12-27T13:10:47.16793Z",
+  "params": {
+    "shortWindowMinutes": 5,
+    "referenceWindowMinutes": 10,
+    "lagMinutes": 0,
+    "minShortSamples": 5,
+    "minReferenceSamples": 6,
+    "rateRatioThreshold": 1.4,
+    "incrementRatioThreshold": 1.4,
+    "persistence": 4,
+    "epsilon": 0.05
+  },
+  "compatibility_note": "default_params 是当前双判据 v0.1.0 的可运行兼容配置，不是前端本地引擎示例值。短窗→velocity_window_min，参考窗→increment_window_min，持续性→confirm_points，epsilon→速率分母下限；当前算法没有独立 lagMinutes，该字段保留为 0 并在适配层忽略。前端参数面板应以本接口返回值为准。",
+  "error": null
+}

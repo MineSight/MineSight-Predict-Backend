@@ -1,0 +1,27 @@
+{
+  "a_run_id": "PRED-001",
+  "b_run_id": "PRED-002",
+  "comparable": true,
+  "parameter_changes": [
+    {
+      "key": "persistence",
+      "label": "持续确认",
+      "unit": "点",
+      "from": 4,
+      "to": 6
+    }
+  ],
+  "insight": "同一测区、同一方法，参数变化 1 项；状态由 accelerating 变为 accelerating。",
+  "a": {
+    "run_id": "PRED-001",
+    "final_status": "accelerating",
+    "confirmed_at": "2026-01-01T00:38:00+08:00",
+    "candidate_at": "2026-01-01T00:35:00+08:00"
+  },
+  "b": {
+    "run_id": "PRED-002",
+    "final_status": "accelerating",
+    "confirmed_at": "2026-01-01T00:40:00+08:00",
+    "candidate_at": "2026-01-01T00:35:00+08:00"
+  }
+}

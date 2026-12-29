@@ -1,0 +1,60 @@
+{
+  "run_id": "run_e99afe463bfd4febb4b51d94cda2f4d1",
+  "dataset_id": "ds_50188ba114bb4865859a51de74bc171a",
+  "method_code": "dual_ratio_persistence",
+  "method_version": "0.1.0",
+  "parameters": {
+    "velocity_window_min": 5.0,
+    "increment_window_min": 10.0,
+    "velocity_min_samples": 4,
+    "increment_min_samples": 6,
+    "min_coverage": 0.7,
+    "velocity_ratio_min": 1.4,
+    "increment_ratio_min": 1.35,
+    "velocity_floor_mm_min": 0.02,
+    "increment_floor_mm": 0.2,
+    "confirm_points": 3,
+    "confirm_duration_min": 2.0,
+    "max_gap_min": 3.0
+  },
+  "as_of": "2025-12-31T16:36:00Z",
+  "as_of_text": "2026-01-01T00:36:00+08:00",
+  "algorithm_version": "0.1.0",
+  "status": "completed",
+  "error_code": null,
+  "error_message": null,
+  "created_at": "2026-12-27T12:58:42.556833Z",
+  "completed_at": "2026-12-27T12:58:42.572703Z",
+  "region_summary": [
+    {
+      "region_id": "A",
+      "status": "no_change",
+      "candidate_at": null,
+      "confirmed_at": null
+    },
+    {
+      "region_id": "B",
+      "status": "no_change",
+      "candidate_at": null,
+      "confirmed_at": null
+    },
+    {
+      "region_id": "C",
+      "status": "no_change",
+      "candidate_at": "2025-12-31T16:35:00Z",
+      "confirmed_at": null
+    },
+    {
+      "region_id": "D",
+      "status": "no_change",
+      "candidate_at": null,
+      "confirmed_at": null
+    },
+    {
+      "region_id": "E",
+      "status": "insufficient",
+      "candidate_at": null,
+      "confirmed_at": null
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "predict.v1",
+  "run_id": "format-demo-only",
+  "region_id": "E",
+  "source": "simulation",
+  "as_of": "2026-01-01T00:35:00+08:00",
+  "status": "insufficient",
+  "candidate_at": null,
+  "confirmed_at": null,
+  "failure_at": null,
+  "interval": null,
+  "reason": "格式示例：当前缺测，不是算法输出",
+  "method": "example",
+  "parameters": {}
+}

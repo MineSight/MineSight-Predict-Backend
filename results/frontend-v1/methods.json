@@ -1,0 +1,255 @@
+{
+  "items": [
+    {
+      "method_code": "dual_ratio_persistence",
+      "method_version": "0.1.0",
+      "display_name": "速率比 + 位移增量比 + 持续性",
+      "description": "速率比和位移增量比同时达标，并满足连续命中点数与经过时间后确认持续加速。",
+      "parameter_schema": {
+        "velocity_window_min": {
+          "type": "number",
+          "default": 5.0,
+          "minimum_exclusive": 0,
+          "description": "近期与参考速率窗的单个窗长，单位 min。"
+        },
+        "increment_window_min": {
+          "type": "number",
+          "default": 10.0,
+          "minimum_exclusive": 0,
+          "description": "位移增量窗长，必须大于 velocity_window_min。"
+        },
+        "velocity_min_samples": {
+          "type": "integer",
+          "default": 4,
+          "minimum": 3
+        },
+        "increment_min_samples": {
+          "type": "integer",
+          "default": 6,
+          "minimum": 6
+        },
+        "min_coverage": {
+          "type": "number",
+          "default": 0.7,
+          "minimum_exclusive": 0,
+          "maximum": 1
+        },
+        "velocity_ratio_min": {
+          "type": "number",
+          "default": 1.4,
+          "minimum_exclusive": 1
+        },
+        "increment_ratio_min": {
+          "type": "number",
+          "default": 1.35,
+          "minimum_exclusive": 1
+        },
+        "velocity_floor_mm_min": {
+          "type": "number",
+          "default": 0.02,
+          "minimum_exclusive": 0
+        },
+        "increment_floor_mm": {
+          "type": "number",
+          "default": 0.2,
+          "minimum_exclusive": 0
+        },
+        "confirm_points": {
+          "type": "integer",
+          "default": 3,
+          "minimum": 2
+        },
+        "confirm_duration_min": {
+          "type": "number",
+          "default": 2.0,
+          "minimum_exclusive": 0
+        },
+        "max_gap_min": {
+          "type": "number",
+          "default": 3.0,
+          "minimum_exclusive": 0
+        }
+      },
+      "default_parameters": {
+        "velocity_window_min": 5.0,
+        "increment_window_min": 10.0,
+        "velocity_min_samples": 4,
+        "increment_min_samples": 6,
+        "min_coverage": 0.7,
+        "velocity_ratio_min": 1.4,
+        "increment_ratio_min": 1.35,
+        "velocity_floor_mm_min": 0.02,
+        "increment_floor_mm": 0.2,
+        "confirm_points": 3,
+        "confirm_duration_min": 2.0,
+        "max_gap_min": 3.0
+      },
+      "algorithm_version": "0.1.0",
+      "is_enabled": true,
+      "availability_note": null
+    }
+  ],
+  "methods": [
+    {
+      "method_id": "baseline",
+      "method": "sliding_window_rate_threshold",
+      "method_code": "sliding_rate_threshold",
+      "label": "滑窗速率阈值（待算法负责人交付）",
+      "tag": "方法 A · 基线",
+      "description": "只问窗内涨得快不快：最新位移比窗首高了多少。",
+      "algorithm_version": "pending",
+      "default_params": {
+        "windowMinutes": 10,
+        "minSamples": 6,
+        "threshold": 0.12,
+        "persistence": 3
+      },
+      "param_schema": [
+        {
+          "key": "windowMinutes",
+          "label": "回看窗",
+          "unit": "min",
+          "min": 2,
+          "max": 60,
+          "step": 1,
+          "integer": true
+        },
+        {
+          "key": "minSamples",
+          "label": "最少样本",
+          "unit": "点",
+          "min": 3,
+          "max": 60,
+          "step": 1,
+          "integer": true
+        },
+        {
+          "key": "threshold",
+          "label": "速率阈值",
+          "unit": "mm/min",
+          "min": 0.01,
+          "max": 2,
+          "step": 0.01
+        },
+        {
+          "key": "persistence",
+          "label": "连续超阈",
+          "unit": "点",
+          "min": 2,
+          "max": 10,
+          "step": 1,
+          "integer": true
+        }
+      ],
+      "is_enabled": false,
+      "available": false,
+      "availability_note": "占位条目。收到算法负责人提供的函数、参数范围、输出样例和版本后再启用。",
+      "compatibility_note": null
+    },
+    {
+      "method_id": "dual",
+      "method": "dual_criteria_persistence",
+      "method_code": "dual_ratio_persistence",
+      "label": "速率比 + 位移增量比 + 持续性",
+      "tag": "方法 B · 原型",
+      "description": "短窗相对参考窗提速，再看位移增量比与连续点数；用 ε 保护接近零的分母。",
+      "algorithm_version": "0.1.0",
+      "default_params": {
+        "shortWindowMinutes": 5,
+        "referenceWindowMinutes": 10,
+        "lagMinutes": 0,
+        "minShortSamples": 5,
+        "minReferenceSamples": 6,
+        "rateRatioThreshold": 1.4,
+        "incrementRatioThreshold": 1.4,
+        "persistence": 4,
+        "epsilon": 0.05
+      },
+      "param_schema": [
+        {
+          "key": "shortWindowMinutes",
+          "label": "短窗",
+          "unit": "min",
+          "min": 2,
+          "max": 20,
+          "step": 1,
+          "integer": true
+        },
+        {
+          "key": "referenceWindowMinutes",
+          "label": "参考窗",
+          "unit": "min",
+          "min": 5,
+          "max": 60,
+          "step": 1,
+          "integer": true
+        },
+        {
+          "key": "lagMinutes",
+          "label": "参考窗间隔",
+          "unit": "min",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "integer": true
+        },
+        {
+          "key": "minShortSamples",
+          "label": "最少短窗样本",
+          "unit": "点",
+          "min": 3,
+          "max": 30,
+          "step": 1,
+          "integer": true
+        },
+        {
+          "key": "minReferenceSamples",
+          "label": "最少参考样本",
+          "unit": "点",
+          "min": 5,
+          "max": 60,
+          "step": 1,
+          "integer": true
+        },
+        {
+          "key": "rateRatioThreshold",
+          "label": "速率比阈值",
+          "unit": "×",
+          "min": 1.1,
+          "max": 8,
+          "step": 0.1
+        },
+        {
+          "key": "incrementRatioThreshold",
+          "label": "增量比阈值",
+          "unit": "×",
+          "min": 1.1,
+          "max": 8,
+          "step": 0.1
+        },
+        {
+          "key": "persistence",
+          "label": "持续确认",
+          "unit": "点",
+          "min": 2,
+          "max": 12,
+          "step": 1,
+          "integer": true
+        },
+        {
+          "key": "epsilon",
+          "label": "分母下限 ε",
+          "unit": "mm/min",
+          "min": 0.01,
+          "max": 0.5,
+          "step": 0.01,
+          "advanced": true
+        }
+      ],
+      "is_enabled": true,
+      "available": true,
+      "availability_note": null,
+      "compatibility_note": "default_params 是当前双判据 v0.1.0 的可运行兼容配置，不是前端本地引擎示例值。短窗→velocity_window_min，参考窗→increment_window_min，持续性→confirm_points，epsilon→速率分母下限；当前算法没有独立 lagMinutes，该字段保留为 0 并在适配层忽略。前端参数面板应以本接口返回值为准。"
+    }
+  ]
+}

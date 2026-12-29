@@ -1,0 +1,474 @@
+{
+  "items": [
+    {
+      "method_code": "sliding_window_rate_baseline",
+      "method_version": "baseline-0.1.0",
+      "display_name": "滑窗速率阈值",
+      "description": "当前窗口速率与历史基线速率之比及绝对增量同时达到阈值。",
+      "parameter_schema": {
+        "windowMinutes": {
+          "key": "windowMinutes",
+          "label": "当前窗口",
+          "unit": "min",
+          "min": 2,
+          "max": 60,
+          "step": 1,
+          "integer": true
+        },
+        "baselineMinutes": {
+          "key": "baselineMinutes",
+          "label": "历史基线窗",
+          "unit": "min",
+          "min": 5,
+          "max": 60,
+          "step": 1,
+          "integer": true
+        },
+        "guardMinutes": {
+          "key": "guardMinutes",
+          "label": "窗口间隔",
+          "unit": "min",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "integer": true
+        },
+        "minWindowSamples": {
+          "key": "minWindowSamples",
+          "label": "当前窗最少样本",
+          "unit": "点",
+          "min": 3,
+          "max": 60,
+          "step": 1,
+          "integer": true
+        },
+        "minBaselineSamples": {
+          "key": "minBaselineSamples",
+          "label": "基线窗最少样本",
+          "unit": "点",
+          "min": 3,
+          "max": 60,
+          "step": 1,
+          "integer": true
+        },
+        "rateRatioThreshold": {
+          "key": "rateRatioThreshold",
+          "label": "速率比阈值",
+          "unit": "×",
+          "min": 1.1,
+          "max": 8,
+          "step": 0.1
+        },
+        "minAbsRateIncrease": {
+          "key": "minAbsRateIncrease",
+          "label": "最小绝对速率增量",
+          "unit": "mm/min",
+          "min": 0,
+          "max": 2,
+          "step": 0.01
+        },
+        "rateFloorMmMin": {
+          "key": "rateFloorMmMin",
+          "label": "速率分母下限",
+          "unit": "mm/min",
+          "min": 0.01,
+          "max": 1,
+          "step": 0.01,
+          "advanced": true
+        },
+        "persistence": {
+          "key": "persistence",
+          "label": "连续超阈",
+          "unit": "点",
+          "min": 2,
+          "max": 12,
+          "step": 1,
+          "integer": true
+        }
+      },
+      "default_parameters": {
+        "windowMinutes": 6,
+        "baselineMinutes": 14,
+        "guardMinutes": 3,
+        "minWindowSamples": 4,
+        "minBaselineSamples": 5,
+        "rateRatioThreshold": 1.6,
+        "minAbsRateIncrease": 0.03,
+        "rateFloorMmMin": 0.02,
+        "persistence": 3
+      },
+      "algorithm_version": "algorithm-adapter-0.1.2",
+      "is_enabled": true,
+      "availability_note": null
+    },
+    {
+      "method_code": "velocity_increment_persistence",
+      "method_version": "dual-0.1.2",
+      "display_name": "速率比 + 位移增量比 + 持续性",
+      "description": "速率比、位移增量比与持续性确认，确认后回看候选拐点。",
+      "parameter_schema": {
+        "shortWindowMinutes": {
+          "key": "shortWindowMinutes",
+          "label": "短窗",
+          "unit": "min",
+          "min": 2,
+          "max": 20,
+          "step": 1,
+          "integer": true
+        },
+        "incrementWindowMinutes": {
+          "key": "incrementWindowMinutes",
+          "label": "位移增量窗",
+          "unit": "min",
+          "min": 5,
+          "max": 60,
+          "step": 1,
+          "integer": true
+        },
+        "minVelocitySamples": {
+          "key": "minVelocitySamples",
+          "label": "速率窗最少样本",
+          "unit": "点",
+          "min": 3,
+          "max": 30,
+          "step": 1,
+          "integer": true
+        },
+        "minIncrementSamples": {
+          "key": "minIncrementSamples",
+          "label": "增量窗最少样本",
+          "unit": "点",
+          "min": 6,
+          "max": 60,
+          "step": 1,
+          "integer": true
+        },
+        "minCoverage": {
+          "key": "minCoverage",
+          "label": "窗口覆盖率",
+          "unit": "",
+          "min": 0.1,
+          "max": 1,
+          "step": 0.05
+        },
+        "rateRatioThreshold": {
+          "key": "rateRatioThreshold",
+          "label": "速率比阈值",
+          "unit": "×",
+          "min": 1.1,
+          "max": 8,
+          "step": 0.05
+        },
+        "incrementRatioThreshold": {
+          "key": "incrementRatioThreshold",
+          "label": "增量比阈值",
+          "unit": "×",
+          "min": 1.1,
+          "max": 8,
+          "step": 0.05
+        },
+        "velocityFloorMmMin": {
+          "key": "velocityFloorMmMin",
+          "label": "速率分母下限",
+          "unit": "mm/min",
+          "min": 0.01,
+          "max": 1,
+          "step": 0.01,
+          "advanced": true
+        },
+        "incrementFloorMm": {
+          "key": "incrementFloorMm",
+          "label": "增量分母下限",
+          "unit": "mm",
+          "min": 0.01,
+          "max": 2,
+          "step": 0.01,
+          "advanced": true
+        },
+        "persistence": {
+          "key": "persistence",
+          "label": "持续确认",
+          "unit": "点",
+          "min": 2,
+          "max": 12,
+          "step": 1,
+          "integer": true
+        },
+        "confirmDurationMinutes": {
+          "key": "confirmDurationMinutes",
+          "label": "最少确认时长",
+          "unit": "min",
+          "min": 0,
+          "max": 30,
+          "step": 0.5
+        },
+        "maxGapMinutes": {
+          "key": "maxGapMinutes",
+          "label": "最大断段间隔",
+          "unit": "min",
+          "min": 0.5,
+          "max": 60,
+          "step": 0.5
+        }
+      },
+      "default_parameters": {
+        "shortWindowMinutes": 5,
+        "incrementWindowMinutes": 10,
+        "minVelocitySamples": 4,
+        "minIncrementSamples": 6,
+        "minCoverage": 0.7,
+        "rateRatioThreshold": 1.4,
+        "incrementRatioThreshold": 1.35,
+        "velocityFloorMmMin": 0.02,
+        "incrementFloorMm": 0.2,
+        "persistence": 3,
+        "confirmDurationMinutes": 2,
+        "maxGapMinutes": 3
+      },
+      "algorithm_version": "algorithm-adapter-0.1.2",
+      "is_enabled": true,
+      "availability_note": null
+    }
+  ],
+  "methods": [
+    {
+      "method_id": "baseline",
+      "method": "sliding_window_rate_threshold",
+      "method_code": "sliding_window_rate_baseline",
+      "method_version": "baseline-0.1.0",
+      "label": "滑窗速率阈值",
+      "tag": "方法 A · 基线",
+      "description": "当前窗口速率与历史基线速率之比及绝对增量同时达到阈值。",
+      "algorithm_version": "algorithm-adapter-0.1.2",
+      "default_params": {
+        "windowMinutes": 6,
+        "baselineMinutes": 14,
+        "guardMinutes": 3,
+        "minWindowSamples": 4,
+        "minBaselineSamples": 5,
+        "rateRatioThreshold": 1.6,
+        "minAbsRateIncrease": 0.03,
+        "rateFloorMmMin": 0.02,
+        "persistence": 3
+      },
+      "param_schema": [
+        {
+          "key": "windowMinutes",
+          "label": "当前窗口",
+          "unit": "min",
+          "min": 2,
+          "max": 60,
+          "step": 1,
+          "integer": true
+        },
+        {
+          "key": "baselineMinutes",
+          "label": "历史基线窗",
+          "unit": "min",
+          "min": 5,
+          "max": 60,
+          "step": 1,
+          "integer": true
+        },
+        {
+          "key": "guardMinutes",
+          "label": "窗口间隔",
+          "unit": "min",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "integer": true
+        },
+        {
+          "key": "minWindowSamples",
+          "label": "当前窗最少样本",
+          "unit": "点",
+          "min": 3,
+          "max": 60,
+          "step": 1,
+          "integer": true
+        },
+        {
+          "key": "minBaselineSamples",
+          "label": "基线窗最少样本",
+          "unit": "点",
+          "min": 3,
+          "max": 60,
+          "step": 1,
+          "integer": true
+        },
+        {
+          "key": "rateRatioThreshold",
+          "label": "速率比阈值",
+          "unit": "×",
+          "min": 1.1,
+          "max": 8,
+          "step": 0.1
+        },
+        {
+          "key": "minAbsRateIncrease",
+          "label": "最小绝对速率增量",
+          "unit": "mm/min",
+          "min": 0,
+          "max": 2,
+          "step": 0.01
+        },
+        {
+          "key": "rateFloorMmMin",
+          "label": "速率分母下限",
+          "unit": "mm/min",
+          "min": 0.01,
+          "max": 1,
+          "step": 0.01,
+          "advanced": true
+        },
+        {
+          "key": "persistence",
+          "label": "连续超阈",
+          "unit": "点",
+          "min": 2,
+          "max": 12,
+          "step": 1,
+          "integer": true
+        }
+      ],
+      "is_enabled": true,
+      "available": true,
+      "availability_note": null,
+      "compatibility_note": null
+    },
+    {
+      "method_id": "dual",
+      "method": "dual_criteria_persistence",
+      "method_code": "velocity_increment_persistence",
+      "method_version": "dual-0.1.2",
+      "label": "速率比 + 位移增量比 + 持续性",
+      "tag": "方法 B · 原型",
+      "description": "速率比、位移增量比与持续性确认，确认后回看候选拐点。",
+      "algorithm_version": "algorithm-adapter-0.1.2",
+      "default_params": {
+        "shortWindowMinutes": 5,
+        "incrementWindowMinutes": 10,
+        "minVelocitySamples": 4,
+        "minIncrementSamples": 6,
+        "minCoverage": 0.7,
+        "rateRatioThreshold": 1.4,
+        "incrementRatioThreshold": 1.35,
+        "velocityFloorMmMin": 0.02,
+        "incrementFloorMm": 0.2,
+        "persistence": 3,
+        "confirmDurationMinutes": 2,
+        "maxGapMinutes": 3
+      },
+      "param_schema": [
+        {
+          "key": "shortWindowMinutes",
+          "label": "短窗",
+          "unit": "min",
+          "min": 2,
+          "max": 20,
+          "step": 1,
+          "integer": true
+        },
+        {
+          "key": "incrementWindowMinutes",
+          "label": "位移增量窗",
+          "unit": "min",
+          "min": 5,
+          "max": 60,
+          "step": 1,
+          "integer": true
+        },
+        {
+          "key": "minVelocitySamples",
+          "label": "速率窗最少样本",
+          "unit": "点",
+          "min": 3,
+          "max": 30,
+          "step": 1,
+          "integer": true
+        },
+        {
+          "key": "minIncrementSamples",
+          "label": "增量窗最少样本",
+          "unit": "点",
+          "min": 6,
+          "max": 60,
+          "step": 1,
+          "integer": true
+        },
+        {
+          "key": "minCoverage",
+          "label": "窗口覆盖率",
+          "unit": "",
+          "min": 0.1,
+          "max": 1,
+          "step": 0.05
+        },
+        {
+          "key": "rateRatioThreshold",
+          "label": "速率比阈值",
+          "unit": "×",
+          "min": 1.1,
+          "max": 8,
+          "step": 0.05
+        },
+        {
+          "key": "incrementRatioThreshold",
+          "label": "增量比阈值",
+          "unit": "×",
+          "min": 1.1,
+          "max": 8,
+          "step": 0.05
+        },
+        {
+          "key": "velocityFloorMmMin",
+          "label": "速率分母下限",
+          "unit": "mm/min",
+          "min": 0.01,
+          "max": 1,
+          "step": 0.01,
+          "advanced": true
+        },
+        {
+          "key": "incrementFloorMm",
+          "label": "增量分母下限",
+          "unit": "mm",
+          "min": 0.01,
+          "max": 2,
+          "step": 0.01,
+          "advanced": true
+        },
+        {
+          "key": "persistence",
+          "label": "持续确认",
+          "unit": "点",
+          "min": 2,
+          "max": 12,
+          "step": 1,
+          "integer": true
+        },
+        {
+          "key": "confirmDurationMinutes",
+          "label": "最少确认时长",
+          "unit": "min",
+          "min": 0,
+          "max": 30,
+          "step": 0.5
+        },
+        {
+          "key": "maxGapMinutes",
+          "label": "最大断段间隔",
+          "unit": "min",
+          "min": 0.5,
+          "max": 60,
+          "step": 0.5
+        }
+      ],
+      "is_enabled": true,
+      "available": true,
+      "availability_note": null,
+      "compatibility_note": null
+    }
+  ]
+}
