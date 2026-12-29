@@ -219,7 +219,7 @@ def test_frontend_run_trace_compare_export_and_baseline_support(
     assert baseline_body["method_code"] == "sliding_window_rate_baseline"
     assert baseline_body["method_version"] == "baseline-0.1.0"
     assert baseline_body["final_status"] == "accelerating"
-    assert baseline_body["candidate_at"] == "2026-01-01T00:35:00+08:00"
+    assert baseline_body["candidate_at"] == "2026-01-01T00:30:00+08:00"
     assert baseline_body["confirmed_at"] == "2026-01-01T00:37:00+08:00"
     baseline_trace = client.get(
         f"/api/v1/runs/{baseline_body['run_id']}/trace"
@@ -258,7 +258,7 @@ def test_algorithm_v012_acceptance_for_both_methods(client: TestClient) -> None:
                     assert body["confirmed_at"] == "2026-01-01T00:37:00+08:00"
                     assert body["parameters"]["first_pass_at"] == "2026-01-01T00:35:00+08:00"
                 else:
-                    assert body["candidate_at"] == "2026-01-01T00:35:00+08:00"
+                    assert body["candidate_at"] == "2026-01-01T00:30:00+08:00"
                     assert body["confirmed_at"] == "2026-01-01T00:37:00+08:00"
                     canonical_trace = client.get(
                         f"/api/v1/runs/{body['run_id']}/regions/C/trace"

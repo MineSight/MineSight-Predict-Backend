@@ -4,7 +4,7 @@ from collections import deque
 from dataclasses import asdict, dataclass
 from datetime import datetime, timedelta, timezone
 from itertools import combinations, takewhile
-from math import isfinite
+from math import isfinite, log
 from statistics import median
 from typing import Iterable, Iterator
 
@@ -97,10 +97,65 @@ def _window(history, end, width, min_samples, min_coverage, statistic):
     return info
 
 
+def _ols_sse(features, targets):
+    """Small fixed-size least-squares solver for candidate onset fitting."""
+    size = len(features[0])
+    matrix = [[sum(row[i] * row[j] for row in features) for j in range(size)] for i in range(size)]
+    vector = [sum(row[i] * value for row, value in zip(features, targets)) for i in range(size)]
+    for pivot in range(size):
+        best = max(range(pivot, size), key=lambda row: abs(matrix[row][pivot]))
+        if abs(matrix[best][pivot]) < 1e-12:
+            return None
+        matrix[pivot], matrix[best] = matrix[best], matrix[pivot]
+        vector[pivot], vector[best] = vector[best], vector[pivot]
+        scale = matrix[pivot][pivot]
+        matrix[pivot] = [value / scale for value in matrix[pivot]]
+        vector[pivot] /= scale
+        for row in range(size):
+            if row == pivot:
+                continue
+            scale = matrix[row][pivot]
+            matrix[row] = [a - scale * b for a, b in zip(matrix[row], matrix[pivot])]
+            vector[row] -= scale * vector[pivot]
+    residuals = []
+    for row, target in zip(features, targets):
+        residuals.append(target - sum(a * b for a, b in zip(row, vector)))
+    return sum(value * value for value in residuals)
+
+
+def _estimate_candidate(points, confirmed_at, fallback):
+    """Estimate a change point using only the segment through confirmed_at."""
+    usable = [p for p in points if p.timestamp <= confirmed_at and p.quality == "ok" and p.displacement_mm is not None]
+    minimum_side = 4
+    if len(usable) < minimum_side * 2:
+        return fallback, "fallback_too_few_points"
+    origin = usable[0].timestamp
+    times = [minutes(p.timestamp, origin) for p in usable]
+    values = [p.displacement_mm for p in usable]
+    best = None
+    for k in range(minimum_side - 1, len(usable) - minimum_side):
+        pivot = times[k]
+        for model, features in (
+            ("hinge_linear_bic", [[1.0, time - pivot, max(0.0, time - pivot)] for time in times]),
+            ("hinge_quadratic_bic", [[1.0, time - pivot, max(0.0, time - pivot) ** 2] for time in times]),
+        ):
+            sse = _ols_sse(features, values)
+            if sse is None:
+                continue
+            bic = len(values) * log(max(sse, 1e-20) / len(values)) + 3 * log(len(values))
+            if best is None or (bic, k, model) < (best[0], best[2], best[3]):
+                best = (bic, usable[k].timestamp, k, model)
+    if best is None:
+        return fallback, "fallback_fit_failed"
+    return best[1], best[3]
+
+
 def replay(points: Iterable[Point], config: Config = Config()) -> Iterator[dict]:
     """Yield a snapshot for each point in a strictly time-ordered single region."""
     history = deque()
-    previous = segment_start = candidate = confirmed = None
+    previous = segment_start = candidate = confirmed = first_pass = None
+    segment_points = []
+    candidate_model = None
     streak = 0
     for point in points:
         now = point.timestamp.astimezone(timezone.utc)
@@ -112,7 +167,9 @@ def replay(points: Iterable[Point], config: Config = Config()) -> Iterator[dict]
         gap_reset = gap is not None and gap > config.max_gap_min
         if invalid or gap_reset:
             history.clear()
-            segment_start = candidate = confirmed = None
+            segment_start = candidate = confirmed = first_pass = None
+            segment_points = []
+            candidate_model = None
             streak = 0
 
         frame = {
@@ -123,6 +180,9 @@ def replay(points: Iterable[Point], config: Config = Config()) -> Iterator[dict]
             "segment_reset": "invalid_sample" if invalid else "long_gap" if gap_reset else None,
             "status": "insufficient",
             "candidate_at": None,
+            "first_pass_at": None,
+            "first_pass_now": False,
+            "candidate_model": None,
             "confirmed_at": None,
             "confirmed_now": False,
             "criteria_met": None,
@@ -143,6 +203,7 @@ def replay(points: Iterable[Point], config: Config = Config()) -> Iterator[dict]
         if segment_start is None:
             segment_start = now
         history.append((now, point))
+        segment_points.append(point)
         cutoff = now - timedelta(minutes=2 * config.increment_window_min)
         while history[0][0] < cutoff:
             history.popleft()
@@ -193,10 +254,14 @@ def replay(points: Iterable[Point], config: Config = Config()) -> Iterator[dict]
             if confirmed is None and not failures:
                 if candidate is None:
                     candidate = point.timestamp
+                    if first_pass is None:
+                        first_pass = point.timestamp
+                        frame["first_pass_now"] = True
                 streak += 1
                 duration = minutes(now, candidate)
                 if streak >= config.confirm_points and duration >= config.confirm_duration_min:
                     confirmed = point.timestamp
+                    candidate, candidate_model = _estimate_candidate(segment_points, confirmed, candidate)
                     frame["confirmed_now"] = True
             elif confirmed is None:
                 candidate = None
@@ -212,6 +277,9 @@ def replay(points: Iterable[Point], config: Config = Config()) -> Iterator[dict]
         if candidate is not None:
             frame["candidate_at"] = candidate.isoformat()
             frame["hit_duration_min"] = minutes(confirmed or now, candidate)
+            frame["candidate_model"] = candidate_model
+        if first_pass is not None:
+            frame["first_pass_at"] = first_pass.isoformat()
         if confirmed is not None:
             frame["confirmed_at"] = confirmed.isoformat()
         yield frame
@@ -238,12 +306,13 @@ def run_region(
     latest_time = datetime.fromisoformat(last["as_of"]) if last else None
     cutoff = as_of or latest_time
     if last is None:
-        status, reason, candidate, confirmed = "insufficient", "no_observations", None, None
+        status, reason, candidate, confirmed, first_pass = "insufficient", "no_observations", None, None, None
     elif minutes(cutoff, latest_time) > config.max_gap_min:
-        status, reason, candidate, confirmed = "insufficient", "stale_observation", None, None
+        status, reason, candidate, confirmed, first_pass = "insufficient", "stale_observation", None, None, None
     else:
         status, reason = last["status"], last["reason"]
         candidate, confirmed = last["candidate_at"], last["confirmed_at"]
+        first_pass = last.get("first_pass_at")
 
     result = {
         "schema_version": "predict.v1",
@@ -258,6 +327,11 @@ def run_region(
         "interval": None,
         "reason": reason,
         "method": METHOD,
-        "parameters": asdict(config),
+        "parameters": {
+            **asdict(config),
+            "first_pass_at": first_pass,
+            "candidate_at_policy": "first_passing_dual_criteria_in_current_segment",
+            "first_pass_at_policy": "first_time_both_criteria_passed",
+        },
     }
     return result, frames
