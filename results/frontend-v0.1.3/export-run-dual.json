@@ -1,0 +1,30 @@
+{
+  "schema_version": "predict.v1",
+  "run_id": "PRED-001",
+  "region_id": "C",
+  "source": "simulation",
+  "as_of": "2026-01-01T01:00:00+08:00",
+  "status": "accelerating",
+  "candidate_at": "2026-01-01T00:30:00+08:00",
+  "confirmed_at": "2026-01-01T00:37:00+08:00",
+  "failure_at": null,
+  "interval": null,
+  "reason": "confirmed_in_segment",
+  "method": "dual_criteria_persistence",
+  "parameters": {
+    "shortWindowMinutes": 5,
+    "incrementWindowMinutes": 10,
+    "minVelocitySamples": 4,
+    "minIncrementSamples": 6,
+    "minCoverage": 0.7,
+    "rateRatioThreshold": 1.4,
+    "incrementRatioThreshold": 1.35,
+    "velocityFloorMmMin": 0.02,
+    "incrementFloorMm": 0.2,
+    "persistence": 3,
+    "confirmDurationMinutes": 2.0,
+    "maxGapMinutes": 3.0,
+    "algorithm_version": "algorithm-adapter-0.1.2",
+    "first_pass_at": "2026-01-01T00:35:00+08:00"
+  }
+}

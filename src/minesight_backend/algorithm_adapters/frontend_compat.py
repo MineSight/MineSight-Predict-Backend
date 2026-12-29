@@ -220,10 +220,39 @@ DUAL_SCHEMA = [
 
 def validate_frontend_params(method_id: str, params: dict[str, Any]) -> dict[str, Any]:
     defaults = BASELINE_DEFAULTS if method_id == "baseline" else DUAL_DEFAULTS
-    unknown = sorted(set(params).difference(defaults))
+    if not isinstance(params, dict):
+        raise ValueError("params must be an object")
+    mapped = dict(params)
+    legacy_keys = {
+        "referenceWindowMinutes",
+        "minShortSamples",
+        "minReferenceSamples",
+        "epsilon",
+        "lagMinutes",
+    }
+    allowed = set(defaults) | (legacy_keys if method_id == "dual" else set())
+    unknown = sorted(set(params).difference(allowed))
     if unknown:
         raise ValueError(f"未知参数：{', '.join(unknown)}")
-    return {**defaults, **params}
+    if method_id == "dual":
+        legacy_mapping = {
+            "referenceWindowMinutes": "incrementWindowMinutes",
+            "minShortSamples": "minVelocitySamples",
+            "minReferenceSamples": "minIncrementSamples",
+        }
+        for legacy, canonical in legacy_mapping.items():
+            if legacy in mapped:
+                mapped.setdefault(canonical, mapped[legacy])
+                mapped.pop(legacy)
+        if "epsilon" in mapped:
+            mapped.setdefault("velocityFloorMmMin", mapped["epsilon"])
+            # epsilon is mm/min; incrementFloorMm keeps its own mm default.
+            mapped.pop("epsilon")
+        if "lagMinutes" in mapped:
+            if mapped["lagMinutes"] != 0:
+                raise ValueError("lagMinutes 已废弃，仅兼容为 0；请使用 v0.1.2 参数")
+            mapped.pop("lagMinutes")
+    return {**defaults, **mapped}
 
 
 def dual_frontend_to_canonical(params: dict[str, Any]) -> tuple[dict[str, Any], str | None]:

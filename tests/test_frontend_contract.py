@@ -54,6 +54,21 @@ def test_frontend_meta_and_method_contract(client: TestClient) -> None:
         "persistence",
         "maxGapMinutes",
     }
+    assert by_id["baseline"]["default_params"] == {
+        "windowMinutes": 6,
+        "baselineMinutes": 14,
+        "guardMinutes": 3,
+        "minWindowSamples": 4,
+        "minBaselineSamples": 5,
+        "rateRatioThreshold": 1.6,
+        "minAbsRateIncrease": 0.03,
+        "rateFloorMmMin": 0.02,
+        "persistence": 3,
+    }
+    for method in by_id.values():
+        for field in method["param_schema"]:
+            assert {"key", "label", "unit", "min", "max", "step", "integer"} <= set(field)
+            assert isinstance(field["integer"], bool)
 
     modules = client.get("/api/v1/modules").json()["modules"]
     assert next(item for item in modules if item["id"] == "deformation_review")["available"]
@@ -65,6 +80,27 @@ def test_frontend_meta_and_method_contract(client: TestClient) -> None:
     assert validation.status_code == 200
     assert validation.json()["valid"] is True
     assert validation.json()["executable"] is True
+
+    legacy_validation = client.post(
+        "/api/v1/methods/dual/validate",
+        json={
+            "params": {
+                "referenceWindowMinutes": 12,
+                "minShortSamples": 5,
+                "minReferenceSamples": 8,
+                "epsilon": 0.03,
+                "lagMinutes": 0,
+            }
+        },
+    )
+    assert legacy_validation.status_code == 200
+    mapped = legacy_validation.json()["params"]
+    assert mapped["incrementWindowMinutes"] == 12
+    assert mapped["minVelocitySamples"] == 5
+    assert mapped["minIncrementSamples"] == 8
+    assert mapped["velocityFloorMmMin"] == 0.03
+    assert mapped["incrementFloorMm"] == 0.2
+    assert "referenceWindowMinutes" not in mapped
 
 
 def test_frontend_sample_qc_and_rows(client: TestClient) -> None:
@@ -118,6 +154,8 @@ def test_frontend_run_trace_compare_export_and_baseline_support(
     assert first["params"]["persistence"] == 3
     assert first["candidate_index"] == 30
     assert first["confirmed_index"] == 37
+    assert first["failure_at"] is None
+    assert first["interval"] is None
 
     runs = client.get(
         "/api/v1/runs",
@@ -219,13 +257,31 @@ def test_frontend_run_trace_compare_export_and_baseline_support(
     assert baseline_body["method_code"] == "sliding_window_rate_baseline"
     assert baseline_body["method_version"] == "baseline-0.1.0"
     assert baseline_body["final_status"] == "accelerating"
-    assert baseline_body["candidate_at"] == "2026-01-01T00:35:00+08:00"
+    assert baseline_body["candidate_at"] == "2026-01-01T00:30:00+08:00"
     assert baseline_body["confirmed_at"] == "2026-01-01T00:37:00+08:00"
+    assert baseline_body["parameters"]["first_pass_at"] is None
+    assert baseline_body["failure_at"] is None
+    assert baseline_body["interval"] is None
     baseline_trace = client.get(
         f"/api/v1/runs/{baseline_body['run_id']}/trace"
     ).json()["trace"]
     assert len(baseline_trace) == 61
     assert any(frame["confirmed"] for frame in baseline_trace)
+    baseline_candidate = next(frame for frame in baseline_trace if frame["candidate"])
+    baseline_first_pass = next(frame for frame in baseline_trace if frame["firstPass"])
+    baseline_confirmed = next(frame for frame in baseline_trace if frame["confirmed"])
+    assert baseline_candidate["index"] == 30
+    assert baseline_first_pass["index"] == 35
+    assert baseline_confirmed["index"] == 37
+    assert baseline_candidate["incrementRatio"] is None
+    assert baseline_candidate["passIncrement"] is None
+    assert baseline_first_pass["rate"] is not None
+    assert baseline_first_pass["vRef"] is not None
+    assert baseline_first_pass["rateRatio"] is not None
+    assert baseline_first_pass["delta"] is not None
+    assert baseline_first_pass["passRate"] is True
+    assert isinstance(baseline_first_pass["recentWindow"]["start"], str)
+    assert isinstance(baseline_first_pass["recentWindow"]["end"], str)
 
 
 def test_algorithm_v012_acceptance_for_both_methods(client: TestClient) -> None:
@@ -258,8 +314,9 @@ def test_algorithm_v012_acceptance_for_both_methods(client: TestClient) -> None:
                     assert body["confirmed_at"] == "2026-01-01T00:37:00+08:00"
                     assert body["parameters"]["first_pass_at"] == "2026-01-01T00:35:00+08:00"
                 else:
-                    assert body["candidate_at"] == "2026-01-01T00:35:00+08:00"
+                    assert body["candidate_at"] == "2026-01-01T00:30:00+08:00"
                     assert body["confirmed_at"] == "2026-01-01T00:37:00+08:00"
+                    assert body["parameters"]["first_pass_at"] is None
                     canonical_trace = client.get(
                         f"/api/v1/runs/{body['run_id']}/regions/C/trace"
                     )
@@ -284,3 +341,20 @@ def test_algorithm_v012_acceptance_for_both_methods(client: TestClient) -> None:
     )
     assert invalid_window.status_code == 422
     assert "incrementWindowMinutes" in invalid_window.json()["message"]
+
+
+def test_cors_for_local_frontend_and_file_origin(client: TestClient) -> None:
+    for origin in (
+        "http://127.0.0.1:8080",
+        "http://localhost:8080",
+        "null",
+    ):
+        response = client.options(
+            "/api/v1/meta",
+            headers={
+                "Origin": origin,
+                "Access-Control-Request-Method": "GET",
+            },
+        )
+        assert response.status_code == 200
+        assert response.headers.get("access-control-allow-origin") == origin

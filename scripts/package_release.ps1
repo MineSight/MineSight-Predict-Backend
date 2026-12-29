@@ -4,7 +4,7 @@ param(
 
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
-$version = "v0.3.0"
+$version = "v0.3.2"
 $packageName = "MineSight-Predict-Backend-$version"
 $stagingBase = Join-Path ([IO.Path]::GetTempPath()) ("minesight-release-" + [guid]::NewGuid().ToString("N"))
 $stagingRoot = Join-Path $stagingBase $packageName

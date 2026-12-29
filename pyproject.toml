@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "minesight-backend"
-version = "0.3.0"
+version = "0.3.2"
 description = "Local dataset and algorithm-run backend for MineSight-Predict"
 requires-python = ">=3.11"
 dependencies = [

@@ -176,6 +176,8 @@ def serialize_run(run: AnalysisRun, session: Session) -> dict[str, Any]:
             if scoped_result
             else None
         ),
+        "failure_at": None,
+        "interval": None,
         "compatibility_note": run.compatibility_note,
         "region_summary": [
             {

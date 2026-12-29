@@ -26,7 +26,10 @@ def client(tmp_path: Path) -> Generator[TestClient, None, None]:
         upload_dir=tmp_path / "uploads",
         export_dir=tmp_path / "exports",
         max_upload_mb=10,
-        cors_origins="http://testserver",
+        cors_origins=(
+            "http://testserver,http://127.0.0.1:5173,"
+            "http://127.0.0.1:8080,http://localhost:8080,null"
+        ),
     )
     engine = create_db_engine(settings.resolved_database_url)
     Base.metadata.create_all(engine)

@@ -11,6 +11,18 @@
 
 两套入口读写同一套数据库并调用同一算法。逐项结论见 `前端接口清单核对结果_v1.md`。
 
+本地默认 CORS 允许：
+
+```text
+http://127.0.0.1:5173
+http://localhost:5173
+http://127.0.0.1:8080
+http://localhost:8080
+null
+```
+
+`null` 用于本地通过 `file://` 打开的页面。
+
 ## 1. 通用规则
 
 - 时间使用带时区 ISO 8601；数据库按 UTC 保存，结果 payload 保留原始偏移。
@@ -143,6 +155,8 @@ method_code
 ### `GET /api/v1/runs/{run_id}`
 
 返回完整运行信息、参数和测区摘要。
+
+`POST /runs`、`GET /runs`、`GET /runs/{run_id}` 均包含 `params`、`method_code`、`method_version`、`candidate_at`、`confirmed_at`、`failure_at`、`interval` 和 `parameters.first_pass_at`。baseline 的 `parameters.first_pass_at` 为 null。
 
 ### `GET /api/v1/runs/{run_id}/regions/{region_id}`
 

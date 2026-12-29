@@ -17,7 +17,7 @@ class Settings(BaseSettings):
     )
 
     app_name: str = "MineSight-Predict Backend"
-    app_version: str = "0.3.0"
+    app_version: str = "0.3.2"
     app_env: str = "dev"
     app_host: str = "127.0.0.1"
     app_port: int = 8000
@@ -25,7 +25,10 @@ class Settings(BaseSettings):
     upload_dir: Path = Path("./data/uploads")
     export_dir: Path = Path("./data/exports")
     max_upload_mb: int = 10
-    cors_origins: str = "http://127.0.0.1:5173,http://localhost:5173"
+    cors_origins: str = (
+        "http://127.0.0.1:5173,http://localhost:5173,"
+        "http://127.0.0.1:8080,http://localhost:8080,null"
+    )
     log_level: str = "INFO"
 
     @property

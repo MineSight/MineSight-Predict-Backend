@@ -52,7 +52,7 @@ GET /api/v1/datasets/{dataset_id}/regions
 GET /api/v1/methods
 ```
 
-前端方法下拉框必须由该接口生成。当前只启用双判据方法；基线方法未返回，前端不应写死第二项可计算。
+前端方法下拉框必须由该接口生成。当前 baseline 与 dual 均已启用；必须展示接口返回的 `param_schema`，每个字段包含 `key/label/unit/min/max/step/integer`。
 
 ### 重新计算
 
@@ -64,27 +64,20 @@ POST /api/v1/runs
 
 ### 三线同屏
 
-分别使用：
+前端 v1 分别使用：
 
 ```text
-GET /api/v1/datasets/{dataset_id}/regions/{region_id}/observations
-GET /api/v1/runs/{run_id}/regions/{region_id}/trace
+GET /api/v1/imports/{import_id}/rows
+GET /api/v1/runs/{run_id}/trace
 ```
 
-位移来自训练数据集或 trace，短窗/参考窗统计来自 trace 的 `windows`。
+窗口统一使用 `recentWindow/referenceWindow`：`start/end` 为 ISO 字符串，同时附带毫秒值；baseline 的 `incrementRatio/passIncrement` 为 null。
 
 ### 点击解释
 
 直接显示当前 trace 帧的：
 
-```text
-windows
-velocity_ratio
-increment_ratio
-consecutive_hits
-failed_checks
-segment_reset
-```
+直接使用当前帧的 `rate/vShort/vRef/rateRatio/delta/passRate`（baseline）或 `rateRatio/incrementRatio/passRate/passIncrement`（dual）、`persistenceCount`、`failureReason` 与窗口对象。
 
 前端不要重新实现阈值判断。
 
@@ -97,17 +90,19 @@ segment_reset
 ### 历史对照
 
 ```text
-GET /api/v1/comparisons?left_run_id=...&right_run_id=...
+POST /api/v1/comparisons
 ```
 
-展示方法和参数是否相同，再展示每个测区的状态与关键时间。
+请求体为 `{ "a_run_id": "...", "b_run_id": "..." }`。
 
 ### 导出
 
 ```text
-GET /api/v1/runs/{run_id}/regions/{region_id}/export?format=json
-GET /api/v1/runs/{run_id}/regions/{region_id}/export?format=csv
+GET /api/v1/export?type=run_json&run_id=...
+GET /api/v1/export?type=comparison_md&a_run_id=...&b_run_id=...
 ```
+
+曲线 PNG 继续由前端 SVG/Canvas 导出。
 
 ## 4. 错误与状态处理
 
@@ -124,10 +119,10 @@ GET /api/v1/runs/{run_id}/regions/{region_id}/export?format=csv
 `.env` 中只配置实际前端地址，例如：
 
 ```dotenv
-CORS_ORIGINS=http://127.0.0.1:5173,http://localhost:5173
+CORS_ORIGINS=http://127.0.0.1:5173,http://localhost:5173,http://127.0.0.1:8080,http://localhost:8080,null
 ```
 
-修改后重启后端。不要直接用 `file://` 打开页面后假设生产环境行为一致。
+`null` 对应本地 `file://` 页面的 Origin。默认后端仅绑定 `127.0.0.1`，修改配置后重启。
 
 ## 6. 联调固定场景
 
@@ -135,9 +130,9 @@ CORS_ORIGINS=http://127.0.0.1:5173,http://localhost:5173
 2. 校验 305 原始、284 有效、21 无效；
 3. 切换 C/E 测区；
 4. 用默认参数创建运行；
-5. C 区显示 `accelerating`，候选 00:35，确认 00:37；
+5. C 区显示 `accelerating`；baseline 与 dual 最终候选均为 00:30、确认为 00:37；dual `first_pass_at=00:35`；
 6. E 区显示 `insufficient`；
 7. 点击 C 区确认帧查看窗口；
-8. 用 `as_of=00:36` 新建运行，C 区为 `no_change`、候选存在、确认仍为空；
+8. 用 `as_of=00:36` 新建运行，C 区为 `no_change`、候选和确认均为空，dual 参数保留 first_pass_at=00:35；
 9. 对照两个 `run_id`；
 10. 导出 C 区 JSON 与 CSV。

@@ -170,6 +170,8 @@ class RunOut(BaseModel):
     confirmed_index: int | None = None
     candidate_at: datetime | None = None
     confirmed_at: datetime | None = None
+    failure_at: datetime | None = None
+    interval: float | None = None
     generated_at: datetime | None = None
     params: dict[str, Any] | None = None
     compatibility_note: str | None = None

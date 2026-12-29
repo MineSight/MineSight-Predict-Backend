@@ -1,6 +1,6 @@
 # MineSight-Predict 后端与数据集数据库
 
-版本：`v0.3.0-algorithm-v0.1.2`  
+版本：`v0.3.2-frontend-v0.1.3`  
 运行方式：本地独立实验后端，不访问主平台或正式数据库。
 
 GitHub 组织私有仓库：
@@ -101,9 +101,11 @@ confirmed_at  = 2026-01-01T00:37:00+08:00
 C 区 baseline：
 
 ```text
-candidate_at = 2026-01-01T00:35:00+08:00
+candidate_at = 2026-01-01T00:30:00+08:00
 confirmed_at = 2026-01-01T00:37:00+08:00
 ```
+
+baseline 的实时首次通过仍可由 trace `firstPass` 识别为 00:35，但最终 `candidate_at` 为确认后回看的 00:30。
 
 ## 前端配置
 
@@ -117,6 +119,7 @@ baseUrl=http://127.0.0.1:8000/api/v1
 ## 文档
 
 - `docs/算法v0.1.2对接结果.md`
+- `docs/联调问题确认回复_v0.1.3.md`
 - `docs/前端接口清单核对结果_v1.md`
 - `docs/API_CONTRACT.md`
 - `docs/DATABASE.md`

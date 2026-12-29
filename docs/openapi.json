@@ -3,7 +3,7 @@
   "info": {
     "title": "MineSight-Predict Backend",
     "description": "MineSight-Predict 本地数据集与算法运行后端。本轮使用模拟数据，不连接主平台或正式数据库。",
-    "version": "0.3.0"
+    "version": "0.3.2"
   },
   "paths": {
     "/healthz": {
@@ -2585,6 +2585,29 @@
               }
             ],
             "title": "Confirmed At"
+          },
+          "failure_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Failure At"
+          },
+          "interval": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Interval"
           },
           "generated_at": {
             "anyOf": [

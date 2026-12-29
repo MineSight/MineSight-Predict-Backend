@@ -399,7 +399,7 @@ def _run_baseline(
                 "rateRatio": ratio,
                 "incrementRatio": None,
                 "passRate": pass_rate,
-                "passIncrement": False,
+                "passIncrement": None,
                 "consecutive_hits": persistence_count,
                 "hit_duration_min": (
                     _minutes(point.timestamp, candidate) if candidate else None
@@ -447,6 +447,37 @@ def _run_baseline(
             }
         )
 
+    # Baseline uses the same retrospective kink estimate after confirmation.
+    # The real-time first-pass marker remains available as trace.firstPass.
+    if confirmed is not None:
+        confirmed_index = next(
+            (
+                index
+                for index, frame in enumerate(frames)
+                if frame.get("confirmed_now")
+            ),
+            None,
+        )
+        if confirmed_index is not None:
+            segment_start_index = 0
+            for index in range(confirmed_index, -1, -1):
+                if frames[index].get("segment_reset"):
+                    segment_start_index = index
+                    break
+            estimated = _estimate_candidate(
+                points,
+                segment_start_index,
+                confirmed_index,
+            )
+            if estimated is not None:
+                candidate = estimated
+                for frame in frames:
+                    frame["candidate"] = (
+                        datetime.fromisoformat(frame["timestamp"]).astimezone(timezone.utc)
+                        == estimated.astimezone(timezone.utc)
+                    )
+                    frame["candidate_at"] = estimated.isoformat()
+
     last = frames[-1] if frames else None
     if last is None:
         final_status, reason = "insufficient", "no_observations"
@@ -470,7 +501,7 @@ def _run_baseline(
         confirmed_at=confirmed,
         reason=reason,
         method="sliding_window_rate_threshold",
-        parameters={**params, "first_pass_at": first_pass_at.isoformat() if first_pass_at else None},
+        parameters={**params, "first_pass_at": None},
     )
     return result, frames
 

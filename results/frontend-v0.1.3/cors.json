@@ -1,0 +1,32 @@
+[
+  {
+    "origin": "http://127.0.0.1:8080",
+    "status": 200,
+    "allow_origin": [
+      "http://127.0.0.1:8080"
+    ],
+    "allow_methods": [
+      "GET, POST, OPTIONS"
+    ]
+  },
+  {
+    "origin": "http://localhost:8080",
+    "status": 200,
+    "allow_origin": [
+      "http://localhost:8080"
+    ],
+    "allow_methods": [
+      "GET, POST, OPTIONS"
+    ]
+  },
+  {
+    "origin": "null",
+    "status": 200,
+    "allow_origin": [
+      "null"
+    ],
+    "allow_methods": [
+      "GET, POST, OPTIONS"
+    ]
+  }
+]

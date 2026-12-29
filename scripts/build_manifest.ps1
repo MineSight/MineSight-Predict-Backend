@@ -38,7 +38,7 @@ $manifest = [PSCustomObject]@{
     schema = "minesight.backend-manifest.v1"
     project = "MineSight-Predict"
     component = "backend-and-dataset-database"
-    version = "0.3.0-algorithm-v0.1.2"
+    version = "0.3.2-frontend-v0.1.3"
     generated_at = (Get-Date).ToString("yyyy-MM-ddTHH:mm:ssK")
     runtime = [PSCustomObject]@{
         python = ">=3.11"
@@ -48,15 +48,15 @@ $manifest = [PSCustomObject]@{
     }
     verification = [PSCustomObject]@{
         static_checks = "passed"
-        automated_tests = "12 passed"
+        automated_tests = "13 passed"
         migrations = "upgrade-downgrade-upgrade passed"
         real_http = "passed"
         current_default_database = [PSCustomObject]@{
             datasets = 1
             observations = 305
-            runs = 7
-            region_results = 15
-            trace_frames = 771
+            runs = 3
+            region_results = 3
+            trace_frames = 159
             artifacts = 2
         }
     }

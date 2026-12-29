@@ -1,0 +1,19 @@
+{
+  "a_run_id": "PRED-002",
+  "b_run_id": "PRED-001",
+  "comparable": false,
+  "parameter_changes": [],
+  "insight": "两次运行方法不同，只比较同测区结论与时间，不解释为同一方法优劣。",
+  "a": {
+    "run_id": "PRED-002",
+    "final_status": "accelerating",
+    "confirmed_at": "2026-01-01T00:37:00+08:00",
+    "candidate_at": "2026-01-01T00:30:00+08:00"
+  },
+  "b": {
+    "run_id": "PRED-001",
+    "final_status": "accelerating",
+    "confirmed_at": "2026-01-01T00:37:00+08:00",
+    "candidate_at": "2026-01-01T00:30:00+08:00"
+  }
+}

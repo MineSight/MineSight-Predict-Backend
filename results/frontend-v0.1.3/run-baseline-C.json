@@ -1,0 +1,60 @@
+{
+  "run_id": "PRED-002",
+  "import_id": "imp_2b2b6667503a4f3483d552d2d683a043",
+  "dataset_id": "ds_d5ec32fad59b4aedbcaf3f54904ea7f5",
+  "method_code": "sliding_window_rate_baseline",
+  "method_version": "baseline-0.1.0",
+  "parameters": {
+    "windowMinutes": 6,
+    "baselineMinutes": 14,
+    "guardMinutes": 3,
+    "minWindowSamples": 4,
+    "minBaselineSamples": 5,
+    "rateRatioThreshold": 1.6,
+    "minAbsRateIncrease": 0.03,
+    "rateFloorMmMin": 0.02,
+    "persistence": 3,
+    "first_pass_at": null
+  },
+  "as_of": "2025-12-31T17:00:00Z",
+  "as_of_text": "2026-01-01T01:00:00+08:00",
+  "algorithm_version": "algorithm-adapter-0.1.2",
+  "status": "succeeded",
+  "error_code": null,
+  "error_message": null,
+  "created_at": "2026-12-29T10:46:58.74645Z",
+  "completed_at": "2026-12-29T10:46:58.764694Z",
+  "region_summary": [
+    {
+      "region_id": "C",
+      "status": "accelerating",
+      "candidate_at": "2026-01-01T00:30:00+08:00",
+      "confirmed_at": "2026-01-01T00:37:00+08:00"
+    }
+  ],
+  "method_id": "baseline",
+  "method": "sliding_window_rate_threshold",
+  "region_id": "C",
+  "source": "simulation",
+  "final_status": "accelerating",
+  "candidate_index": 30,
+  "confirmed_index": 37,
+  "candidate_at": "2026-01-01T00:30:00+08:00",
+  "confirmed_at": "2026-01-01T00:37:00+08:00",
+  "failure_at": null,
+  "interval": null,
+  "generated_at": "2026-12-29T10:46:58.74645Z",
+  "params": {
+    "windowMinutes": 6,
+    "baselineMinutes": 14,
+    "guardMinutes": 3,
+    "minWindowSamples": 4,
+    "minBaselineSamples": 5,
+    "rateRatioThreshold": 1.6,
+    "minAbsRateIncrease": 0.03,
+    "rateFloorMmMin": 0.02,
+    "persistence": 3
+  },
+  "compatibility_note": null,
+  "error": null
+}

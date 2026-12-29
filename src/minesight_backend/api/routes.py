@@ -8,6 +8,7 @@ from fastapi.responses import FileResponse, JSONResponse, Response
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
+from ..algorithm_adapters import frontend_compat
 from ..algorithm_adapters.registry import (
     get_method_spec_by_frontend_id,
     list_frontend_methods,
@@ -181,7 +182,13 @@ def methods(
                 "description": spec.frontend_description,
                 "algorithm_version": spec.algorithm_version,
                 "default_params": spec.frontend_default_parameters,
-                "param_schema": spec.frontend_parameter_schema,
+                "param_schema": [
+                    {
+                        **field,
+                        "integer": field.get("integer", False),
+                    }
+                    for field in spec.frontend_parameter_schema
+                ],
                 "is_enabled": spec.is_enabled,
                 "available": spec.is_enabled,
                 "availability_note": spec.availability_note,
@@ -203,7 +210,8 @@ def validate_method_parameters(
     try:
         spec = get_method_spec_by_frontend_id(method_id)
         assert spec.validator is not None
-        validated = spec.validator(params)
+        mapped_params = frontend_compat.validate_frontend_params(method_id, params)
+        validated = spec.validator(mapped_params)
         return {
             "valid": True,
             "executable": True,

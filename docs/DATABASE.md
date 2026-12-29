@@ -80,6 +80,16 @@ velocity_increment_persistence / dual-0.1.2
 
 旧 `dual_ratio_persistence/0.1.0` 与 `sliding_rate_threshold/pending` 被标记为禁用，仅用于历史运行追溯。默认 `GET /runs` 只返回当前方法代码和版本对应的运行。
 
+v0.3.2 交付数据库已重建为干净演示库，只保留当前两条方法定义、一份样例数据集和三次正式运行：
+
+```text
+PRED-001 dual C 区完整运行
+PRED-002 baseline C 区完整运行
+PRED-003 dual C 区截至 00:36
+```
+
+数据库包含 305 条观测、3 个测区结果和 159 条 trace；无旧版兼容运行。
+
 ## 6. 迁移
 
 ```powershell

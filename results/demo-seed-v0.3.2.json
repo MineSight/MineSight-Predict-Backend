@@ -1,0 +1,22 @@
+{
+  "import_id": "imp_2b2b6667503a4f3483d552d2d683a043",
+  "dataset_id": "ds_d5ec32fad59b4aedbcaf3f54904ea7f5",
+  "dual": {
+    "run_id": "PRED-001",
+    "candidate_at": "2026-01-01T00:30:00+08:00",
+    "confirmed_at": "2026-01-01T00:37:00+08:00",
+    "first_pass_at": "2026-01-01T00:35:00+08:00"
+  },
+  "baseline": {
+    "run_id": "PRED-002",
+    "candidate_at": "2026-01-01T00:30:00+08:00",
+    "confirmed_at": "2026-01-01T00:37:00+08:00",
+    "first_pass_at": null
+  },
+  "cutoff": {
+    "run_id": "PRED-003",
+    "candidate_at": null,
+    "confirmed_at": null,
+    "first_pass_at": "2026-01-01T00:35:00+08:00"
+  }
+}

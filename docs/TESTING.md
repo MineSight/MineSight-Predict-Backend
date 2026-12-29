@@ -24,7 +24,7 @@ VERIFICATION PASSED
 
 ## 2. 自动测试覆盖
 
-`tests/test_api.py` 与 `tests/test_frontend_contract.py` 共 12 项测试，覆盖：
+`tests/test_api.py` 与 `tests/test_frontend_contract.py` 共 13 项测试，覆盖：
 
 - 健康检查、请求编号、方法注册；
 - 样例 305 / 284 / 21 行与五测区；
@@ -102,9 +102,40 @@ trace-baseline.json
 - trace 61 帧，候选索引 30、首次通过索引 35、确认索引 37；
 - POST 对照识别 1 项参数变化；
 - `/export` 的 run_json 与 comparison_md 均成功；
-- baseline C 区候选 00:35、确认 00:37，A/B/D 为 no_change，E 为 insufficient。
+- baseline C 区最终候选 00:30、确认 00:37；实时首次通过标记为 00:35，A/B/D 为 no_change，E 为 insufficient。
+- baseline trace 的 `incrementRatio/passIncrement` 为 null，窗口 start/end 为 ISO 字符串。
+- CORS 对 `127.0.0.1:8080`、`localhost:8080` 和 `file://` 的 `null` 来源返回允许头。
 - 截至 00:36 的 dual：first_pass_at 仍为 00:35，candidate_at/confirmed_at 均为 null。
-- `results/backend-audit-v0.3.0.json` 记录 SQLite `integrity_check=ok`、无外键违规、方法启用状态和历史运行。
+- `results/backend-audit-v0.3.2.json` 记录干净演示库 `integrity_check=ok`、无外键违规、仅两条正式方法和三条正式运行。
+
+## 3.2 前端 v0.1.3 最终确认联调
+
+`results/frontend-v0.1.3/` 保留最终真实 HTTP 响应：
+
+```text
+meta.json
+methods.json
+import-sample-summary.json
+runs-C.json
+run-dual-C.json
+run-baseline-C.json
+run-dual-cutoff-C.json
+trace-dual-C.json
+trace-baseline-C.json
+comparison.json
+export-run-dual.json
+cors.json
+```
+
+确认结果：
+
+- `/methods` 返回 baseline 与 dual，所有 schema 字段均包含 `integer`；
+- baseline/dual C 区最终候选都为 00:30，确认都为 00:37；
+- dual 参数 `first_pass_at=00:35`；baseline 为 null，trace `firstPass` 索引为 35；
+- baseline `incrementRatio/passIncrement=null`，窗口 start/end 为 ISO 字符串；
+- `127.0.0.1:8080`、`localhost:8080`、`null(file://)` CORS 预检均通过；
+- POST /runs 同步，as_of 缺省使用该测区全段；
+- 对照、导出、导入与 meta 响应格式通过。
 
 ## 4. 手工调试顺序
 

@@ -2,8 +2,8 @@
   "schema": "minesight.backend-manifest.v1",
   "project": "MineSight-Predict",
   "component": "backend-and-dataset-database",
-  "version": "0.3.0-algorithm-v0.1.2",
-  "generated_at": "2026-12-29T17:21:37+08:00",
+  "version": "0.3.2-frontend-v0.1.3",
+  "generated_at": "2026-12-29T18:50:38+08:00",
   "runtime": {
     "python": ">=3.11",
     "local_database": "SQLite",
@@ -12,15 +12,15 @@
   },
   "verification": {
     "static_checks": "passed",
-    "automated_tests": "12 passed",
+    "automated_tests": "13 passed",
     "migrations": "upgrade-downgrade-upgrade passed",
     "real_http": "passed",
     "current_default_database": {
       "datasets": 1,
       "observations": 305,
-      "runs": 7,
-      "region_results": 15,
-      "trace_frames": 771,
+      "runs": 3,
+      "region_results": 3,
+      "trace_frames": 159,
       "artifacts": 2
     }
   },
@@ -30,12 +30,12 @@
     "No instability date, interval, or device-control output.",
     "GUI source is not included."
   ],
-  "file_count": 89,
+  "file_count": 104,
   "files": [
     {
       "path": ".env.example",
-      "bytes": 286,
-      "sha256": "140d303d1c250ddeb43305c65c4201be648b9d1de788d923482073c75b9431a8"
+      "bytes": 335,
+      "sha256": "3f4afcf4d73b149f6a50614d779fa03f7b4bc5fd3048bf35b2cf2573a0151e9b"
     },
     {
       "path": ".gitignore",
@@ -78,19 +78,9 @@
       "sha256": "7c48cf97ca7b1125928dbd0a3b532b4c1a1e54b4fa3587783966ba0e625c997c"
     },
     {
-      "path": "data/exports/run_17a4a99df6c448458d71166cf0a16bde_C.csv",
-      "bytes": 7092,
-      "sha256": "2c97fd75642708d3097782846d313084653136db40573a9118fa758bd5b7405d"
-    },
-    {
-      "path": "data/exports/run_17a4a99df6c448458d71166cf0a16bde_C.json",
-      "bytes": 869,
-      "sha256": "70fbd31f367406c3932fee65b11761bb2c7125f88bcdfbd3cef64c0ee44edc37"
-    },
-    {
       "path": "data/minesight_dev.db",
-      "bytes": 3428352,
-      "sha256": "0ba2e970288f0deab8053502c1caa79a36ec295797fed2d3a5794d62178919a4"
+      "bytes": 978944,
+      "sha256": "a37287a747f008675d082ca1277c83edcb22b7badd2ad454a0d36a8f1966acc1"
     },
     {
       "path": "data/uploads/6545a4a7ba3ab2d13d448a88033b81c40621f440601d0129764e0670bc4d1e16.csv",
@@ -99,13 +89,23 @@
     },
     {
       "path": "docs/打包交付给总负责人.md",
-      "bytes": 2777,
-      "sha256": "5714ba7e10ae41cdfdbd436d0a5e59d6838dbf9abaa57ed72d6f58cbce787e68"
+      "bytes": 2776,
+      "sha256": "0f25167035589621f3381989056f2c07242f98710043c058f1ed5bf357d76776"
+    },
+    {
+      "path": "docs/联调问题确认回复_v0.1.3.md",
+      "bytes": 4692,
+      "sha256": "a64676588b0cec0357cb735152b0a795d2e019bbca7f3a2ec8cb81e3fce630da"
     },
     {
       "path": "docs/前端接口清单核对结果_v1.md",
-      "bytes": 5586,
-      "sha256": "431e77fa404f3a06fc4a88b1fcbee7be83c3abb20ced7eaafd5e77c307825573"
+      "bytes": 5635,
+      "sha256": "8e0969e2439a1d6ac3481c945b0823adf53216867127aab5b75be1a8173dbf92"
+    },
+    {
+      "path": "docs/前端联调确认回复_v0.1.3.md",
+      "bytes": 4107,
+      "sha256": "dcea25fe14f635d6158269403928c5cefac3d485471d4ae396356fcc72cf2d9c"
     },
     {
       "path": "docs/前端原始接口清单.md",
@@ -119,43 +119,43 @@
     },
     {
       "path": "docs/算法v0.1.2对接结果.md",
-      "bytes": 3745,
-      "sha256": "efa5c431a88a7d17fd1865f60893f27d5f738513ad5f585e50d8e66d597969da"
+      "bytes": 3874,
+      "sha256": "43defc740dc2b13b71e8a6e94cef8a8eb12fdd916cf919ecf94171adc954a912"
     },
     {
       "path": "docs/API_CONTRACT.md",
-      "bytes": 5009,
-      "sha256": "b674efbde7afcdd907acce529705c312ceff4cd61027a715ab93aa87de852769"
+      "bytes": 5452,
+      "sha256": "82b1f47a2c17e2a224f2e8b98e06e57e35f590be846986c2dfa88134c3d1e6da"
     },
     {
       "path": "docs/DATABASE.md",
-      "bytes": 3880,
-      "sha256": "6c0bb85973c0485ffa4b04f4a37c81411502bffcdf04f5bbe683929e33fe1390"
+      "bytes": 4223,
+      "sha256": "9354b17d5d008dfaee8628ea7b26a4469f4ed1ed7066bc1560c99deee2cb13b6"
     },
     {
       "path": "docs/FRONTEND_HANDOFF.md",
-      "bytes": 3536,
-      "sha256": "6cfc69072a34dd8125204fa1d1cffb0c1288e42daf1c6ce4686ece9d6146ebf3"
+      "bytes": 3851,
+      "sha256": "2699f2adeabcd04c81d450630b3556ddccdc874661e8342bf66da7871f182d59"
     },
     {
       "path": "docs/openapi.json",
-      "bytes": 75928,
-      "sha256": "ef5a9c0588b22d859b8368236a18aa7957be1d2dde837fc88140d77eece66cbd"
+      "bytes": 76466,
+      "sha256": "2b62f5161fb4f8efdcf9849f2175bb148656b131be992e211f68b10b67f3489d"
     },
     {
       "path": "docs/TESTING.md",
-      "bytes": 3706,
-      "sha256": "fa3fe3f478fe34f4ec20aef094bc1b9ce48dbc4e90f373e7e1b1c7f3343b255c"
+      "bytes": 4833,
+      "sha256": "6a9bad6b6f70dd9ff0d436334742e514a5971ed810ff3a3f5ae59fb440673684"
     },
     {
       "path": "pyproject.toml",
       "bytes": 965,
-      "sha256": "66280ecfdbe3aebaf1ad97db917e5ebb5cca84f514ef282b83cd9cdbe10b236c"
+      "sha256": "c3654084159b37f448e0671282cca1623b60629babf0456d4b4f8eb370fae42c"
     },
     {
       "path": "README.md",
-      "bytes": 4208,
-      "sha256": "323a07e698eab9c53d139acfed79007d06842889de2cb4c594720623eb4a50e7"
+      "bytes": 4384,
+      "sha256": "87ff3f874f90396f06cc55a6a4840a0c96d437bececc7e4315d255842e40b0c1"
     },
     {
       "path": "requirements.lock.txt",
@@ -218,6 +218,16 @@
       "sha256": "0bae13c3b5688c83e27d46d0247a6df1efb5d3d81efaa56cf268e5667921e8f2"
     },
     {
+      "path": "results/backend-audit-v0.3.2.json",
+      "bytes": 1247,
+      "sha256": "20f80233da30d7d6fc51f678613aee82b86dfdee67b8fdad3da582131fd06eec"
+    },
+    {
+      "path": "results/demo-seed-v0.3.2.json",
+      "bytes": 642,
+      "sha256": "a38cbb4304d512ea0bc772ad2f41a59a7224c724c9c5a0a632203fc47b656e86"
+    },
+    {
       "path": "results/e2e-comparison.json",
       "bytes": 3021,
       "sha256": "4d3960caeab402a2484dab9ed692e54600d68a3af3dad2003072ed765c576b22"
@@ -261,6 +271,66 @@
       "path": "results/e2e-run.json",
       "bytes": 1582,
       "sha256": "62f787ba51c8a60f32c4f095d94592c8994820255d7a7a11bd857509be2a2e7b"
+    },
+    {
+      "path": "results/frontend-v0.1.3/comparison.json",
+      "bytes": 583,
+      "sha256": "e85d2457e0f8417690283cf7ac62f15820b678593c9d071a4d5d85259e6c7b7e"
+    },
+    {
+      "path": "results/frontend-v0.1.3/cors.json",
+      "bytes": 547,
+      "sha256": "71dbd5a285451ee2b15494e2dd3ccfb2345392fa0e112ae83854621acee02720"
+    },
+    {
+      "path": "results/frontend-v0.1.3/export-run-dual.json",
+      "bytes": 900,
+      "sha256": "7441c003edb7df378c6e5642b5b650e7873aea8cadfc51880c3903c73df29b83"
+    },
+    {
+      "path": "results/frontend-v0.1.3/import-sample-summary.json",
+      "bytes": 239,
+      "sha256": "10e0002f43a0f88220754caa9006b0770307a40886cacd2c40c8650bb8fe4421"
+    },
+    {
+      "path": "results/frontend-v0.1.3/meta.json",
+      "bytes": 578,
+      "sha256": "3da61e54618045d23200c1cb810d8ca75f976e6e9a45ee5e4d5d841b3178d15c"
+    },
+    {
+      "path": "results/frontend-v0.1.3/methods.json",
+      "bytes": 13267,
+      "sha256": "1026743cb702133172118430fbd58ad100ce1287f1434403d9da12f56db9a345"
+    },
+    {
+      "path": "results/frontend-v0.1.3/run-baseline-C.json",
+      "bytes": 1763,
+      "sha256": "bc813b39c0cd7555e6aa98d8a32ddbd54c783d4b2b986d8039f451a9c557a207"
+    },
+    {
+      "path": "results/frontend-v0.1.3/run-dual-C.json",
+      "bytes": 2063,
+      "sha256": "3f9761a6b31735fc212f5ad6599235b79ff327e87a7d4178c4d9320e9e6db184"
+    },
+    {
+      "path": "results/frontend-v0.1.3/run-dual-cutoff-C.json",
+      "bytes": 1969,
+      "sha256": "b215e204c620df2bf7799a556630536dd45c3d28498428311b0ad4780519b639"
+    },
+    {
+      "path": "results/frontend-v0.1.3/runs-C.json",
+      "bytes": 6613,
+      "sha256": "b0a2bd0a7fae55c484bab04fe9777dd7db79d3b4755b4233be201c5b2500b1c1"
+    },
+    {
+      "path": "results/frontend-v0.1.3/trace-baseline-C.json",
+      "bytes": 259126,
+      "sha256": "e105045c288b8f023857322d546065a832105fad6f502103ab8e7daf860d96b3"
+    },
+    {
+      "path": "results/frontend-v0.1.3/trace-dual-C.json",
+      "bytes": 270682,
+      "sha256": "337a9822b1e6f337e80083ac132aaeb02b0df149a0cf55f341abc6a108155434"
     },
     {
       "path": "results/frontend-v1/comparison.json",
@@ -315,7 +385,7 @@
     {
       "path": "results/verification.log",
       "bytes": 1187,
-      "sha256": "770bda39f7ff649c6bddb64c40c1982681ce6bd7f457eadb21f4fafb1c3b2471"
+      "sha256": "da6c18a3565d4527b0c1844cb51537b65c2b73ef9720995f98314849aa206fa4"
     },
     {
       "path": "samples/result.example.json",
@@ -329,13 +399,18 @@
     },
     {
       "path": "scripts/build_manifest.ps1",
-      "bytes": 3238,
-      "sha256": "3d43f47bbc44d337829c785fabaa069d37c220d1a3cc309badf9f53a2baac956"
+      "bytes": 3236,
+      "sha256": "5e097d4fa66dbaf75a21c501c04b88e017145041b104f5daa1900b461aa701aa"
     },
     {
       "path": "scripts/package_release.ps1",
       "bytes": 2601,
-      "sha256": "52f02aa770659762b5b8632379c283a9088b535e0cd2dfc1ce99a0252301c8ff"
+      "sha256": "e91227b6960d6d1943c7973f60f7354a0a78027a6174015e1aac75728aca879c"
+    },
+    {
+      "path": "scripts/seed_demo.py",
+      "bytes": 2646,
+      "sha256": "d5059fb83b24fa682a7928fbe69e8b4a713090b1c345021c61ae1259976e4439"
     },
     {
       "path": "scripts/serve.py",
@@ -345,7 +420,7 @@
     {
       "path": "src/minesight_backend/__init__.py",
       "bytes": 62,
-      "sha256": "6d8ee1fa0f059780edf50df66e1b53559b15defddac8fc52b737d92695246636"
+      "sha256": "eb32b876c56ee818e6740b41280038fd2dfcb177d13986e5d3cc6790f2263e3d"
     },
     {
       "path": "src/minesight_backend/algorithm_adapters/__init__.py",
@@ -359,8 +434,8 @@
     },
     {
       "path": "src/minesight_backend/algorithm_adapters/frontend_compat.py",
-      "bytes": 5286,
-      "sha256": "f7c3db0d6f5be597168e6b6304381baa63065d925a7a8638e00b3e8aee731316"
+      "bytes": 6491,
+      "sha256": "1af59b65cf2260670837c0452d135634de516338dfea5b85c7aefb2666706b79"
     },
     {
       "path": "src/minesight_backend/algorithm_adapters/official_v012.py",
@@ -384,8 +459,8 @@
     },
     {
       "path": "src/minesight_backend/api/routes.py",
-      "bytes": 16831,
-      "sha256": "366a9ed77dee031eb7f8cff6c777199499dede9965840a2d984de113ed00de74"
+      "bytes": 17165,
+      "sha256": "eb8cf97c77fdc3e612ee691be1393d5f2c50247af198e9a1b801218507a73750"
     },
     {
       "path": "src/minesight_backend/db.py",
@@ -409,18 +484,18 @@
     },
     {
       "path": "src/minesight_backend/schemas.py",
-      "bytes": 7052,
-      "sha256": "b25ca4e51d6f98024aad3bce139f942fecce48f6343f26617142d50914a9032a"
+      "bytes": 7125,
+      "sha256": "0fe39367abda5d45b1dcab3a8d442f5adc24917ac8e1d0a12e898f9e6c54ee2d"
     },
     {
       "path": "src/minesight_backend/services.py",
-      "bytes": 62972,
-      "sha256": "faf1444280171eb52a2edbb7e6227883a73472b841a71c7bca89bb0fd8bed4c1"
+      "bytes": 63026,
+      "sha256": "29205a2f8bf8f0031a9a53e953c46a4202c55bd5e1be8d6f750becffc6e5c252"
     },
     {
       "path": "src/minesight_backend/settings.py",
-      "bytes": 1844,
-      "sha256": "d6e382ae298345e39672b180dae85c97e20449fd14357df24bc1d9897af17100"
+      "bytes": 1920,
+      "sha256": "a4bbfe9eb448b6bd962a395aeff83f8c98e28a9278b728390a7d25f4d4d394d0"
     },
     {
       "path": "src/minesight_backend/windows_compat.py",
@@ -434,8 +509,8 @@
     },
     {
       "path": "tests/conftest.py",
-      "bytes": 1931,
-      "sha256": "e77d9f5f6f23f5a563b959ef145757117f1a3b351943267b56eaa3762be02601"
+      "bytes": 2041,
+      "sha256": "e5850ef356ba553864f0629d745919ad3e50dbbbcd5800872d10a60b11a321fd"
     },
     {
       "path": "tests/test_api.py",
@@ -444,8 +519,8 @@
     },
     {
       "path": "tests/test_frontend_contract.py",
-      "bytes": 10260,
-      "sha256": "32693b375e6ac4f756ea8a39bddb790c2c2d511ac7bf5a79832696bc6f0444eb"
+      "bytes": 13268,
+      "sha256": "f4567e16db21cd7241ac2e0b94594842dda48704d4492254bd2105100721da19"
     },
     {
       "path": "vendor/minesight_predict/__init__.py",
@@ -454,8 +529,8 @@
     },
     {
       "path": "vendor/minesight_predict/algorithm_api.py",
-      "bytes": 31932,
-      "sha256": "eb97a402148cecbe4ac3fd50049fda700809c21f447094afe84cefdf1affc41e"
+      "bytes": 33091,
+      "sha256": "40ed6844f426a34fa9513054d158b31203bb0b3964f31827cc3c90cdc3b69812"
     },
     {
       "path": "vendor/minesight_predict/minesight.py",
