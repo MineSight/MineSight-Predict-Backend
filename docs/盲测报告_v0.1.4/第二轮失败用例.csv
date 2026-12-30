@@ -1,0 +1,13 @@
+﻿failure_type,method,case_id,scenario,sampling_interval_min,noise_sigma_mm,short_acceleration,expected_status,predicted_status,confirmation_delay_min,confirmation_delay_steps
+baseline_FN,baseline,B2-025,accelerating_then_stable,5.0,0.02,True,accelerating,no_change,,
+baseline_FN,baseline,B2-071,accelerating_then_stable,5.0,0.01,False,accelerating,no_change,,
+dual_FN,dual,B2-053,accelerating_then_stable,2.0,0.005,True,accelerating,no_change,,
+dual_FN,dual,B2-076,accelerating_then_stable,5.0,0.005,False,accelerating,no_change,,
+baseline_CONFIRM_DELAY,baseline,B2-009,sustained_acceleration,0.5,0.02,False,accelerating,accelerating,7.5,15.0
+baseline_CONFIRM_DELAY,baseline,B2-063,sustained_acceleration,0.5,0.005,False,accelerating,accelerating,7.5,15.0
+baseline_CONFIRM_DELAY,baseline,B2-064,sustained_acceleration,0.5,0.01,False,accelerating,accelerating,6.0,12.0
+dual_CONFIRM_DELAY,dual,B2-009,sustained_acceleration,0.5,0.02,False,accelerating,accelerating,8.5,17.0
+dual_CONFIRM_DELAY,dual,B2-029,accelerating_then_stable,0.5,0.005,False,accelerating,accelerating,5.5,11.0
+dual_CONFIRM_DELAY,dual,B2-045,accelerating_then_stable,0.5,0.01,False,accelerating,accelerating,5.5,11.0
+dual_CONFIRM_DELAY,dual,B2-063,sustained_acceleration,0.5,0.005,False,accelerating,accelerating,8.5,17.0
+dual_CONFIRM_DELAY,dual,B2-064,sustained_acceleration,0.5,0.01,False,accelerating,accelerating,6.0,12.0
