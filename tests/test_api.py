@@ -254,7 +254,7 @@ def test_method_and_missing_resource_errors(client: TestClient) -> None:
         json={
             "dataset_id": dataset_id,
             "method_code": "velocity_increment_persistence",
-            "method_version": "dual-0.1.2",
+            "method_version": "dual-0.1.3",
             "parameters": {"confirm_points": 1},
         },
     )
@@ -284,7 +284,7 @@ def test_draft_dataset_cannot_run(client: TestClient) -> None:
         json={
             "dataset_id": imported.json()["dataset_id"],
             "method_code": "velocity_increment_persistence",
-            "method_version": "dual-0.1.2",
+            "method_version": "dual-0.1.3",
             "parameters": {},
         },
     )

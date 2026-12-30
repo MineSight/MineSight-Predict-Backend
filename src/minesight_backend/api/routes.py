@@ -103,9 +103,9 @@ def meta(request: Request) -> dict[str, object]:
         "limits": {"max_upload_mb": settings.max_upload_mb},
         "compatibility": {
             "frontend_contract": "v1",
-            "algorithm_version": "algorithm-adapter-0.1.2",
+            "algorithm_version": "algorithm-adapter-0.1.4",
             "baseline_method": "enabled-baseline-0.1.0",
-            "dual_method": "enabled-dual-0.1.2",
+            "dual_method": "enabled-dual-0.1.3",
         },
     }
 

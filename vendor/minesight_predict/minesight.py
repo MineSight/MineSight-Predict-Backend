@@ -64,6 +64,30 @@ def minutes(later: datetime, earlier: datetime) -> float:
     return (later.astimezone(timezone.utc) - earlier.astimezone(timezone.utc)).total_seconds() / 60
 
 
+def _adaptive_min_samples(points, width, configured):
+    """Lower sample-count gates only for regular sparse sampling.
+
+    A five-minute window with five-minute sampling can contain two valid
+    endpoints, and a ten-minute window can contain three. Requiring the
+    dense-sampling defaults in those windows makes the algorithm report
+    insufficient even when the full time span is covered. Keep the configured
+    gate for dense data and use the smallest defensible endpoint count for
+    sparse, regular data.
+    """
+    if len(points) < 2:
+        return configured
+    intervals = [
+        (points[index].timestamp - points[index - 1].timestamp).total_seconds() / 60
+        for index in range(1, len(points))
+    ]
+    typical_interval = median(intervals)
+    if typical_interval >= width / 2:
+        return min(configured, 2)
+    if typical_interval >= width / 4:
+        return min(configured, 3)
+    return configured
+
+
 def _window(history, end, width, min_samples, min_coverage, statistic):
     start = end - timedelta(minutes=width)
     points = [p for utc, p in history if start <= utc <= end]
@@ -78,7 +102,12 @@ def _window(history, end, width, min_samples, min_coverage, statistic):
         "coverage": span / width,
         "value": None,
     }
-    if len(points) < min_samples:
+    effective_min_samples = _adaptive_min_samples(points, width, min_samples)
+    if statistic != "velocity":
+        effective_min_samples = max(effective_min_samples, 3)
+    info["configured_min_samples"] = min_samples
+    info["effective_min_samples"] = effective_min_samples
+    if len(points) < effective_min_samples:
         info["reason"] = "too_few_samples"
     elif span < width * min_coverage:
         info["reason"] = "low_time_coverage"
@@ -90,8 +119,12 @@ def _window(history, end, width, min_samples, min_coverage, statistic):
                 for i, j in combinations(range(len(points)), 2)
             )
         else:
-            elapsed = median(times[-3:]) - median(times[:3])
-            estimate = (median(values[-3:]) - median(values[:3])) * width / elapsed
+            if len(points) < 4:
+                elapsed = times[-1] - times[0]
+                estimate = (values[-1] - values[0]) * width / elapsed
+            else:
+                elapsed = median(times[-3:]) - median(times[:3])
+                estimate = (median(values[-3:]) - median(values[:3])) * width / elapsed
         info["value"] = estimate
         info["reason"] = None
     return info
@@ -155,6 +188,7 @@ def replay(points: Iterable[Point], config: Config = Config()) -> Iterator[dict]
     history = deque()
     previous = segment_start = candidate = confirmed = first_pass = None
     segment_points = []
+    segment_gaps = []
     candidate_model = None
     streak = 0
     for point in points:
@@ -164,11 +198,18 @@ def replay(points: Iterable[Point], config: Config = Config()) -> Iterator[dict]
             raise ValueError(f"timestamps must be strictly increasing: {point.timestamp.isoformat()}")
         previous = now
         invalid = point.quality != "ok" or point.displacement_mm is None
-        gap_reset = gap is not None and gap > config.max_gap_min
+        typical_gap = median(segment_gaps[-5:]) if segment_gaps else None
+        gap_reset = False
+        if gap is not None and gap > config.max_gap_min:
+            if typical_gap is None:
+                gap_reset = gap > config.increment_window_min
+            else:
+                gap_reset = gap > max(config.max_gap_min, typical_gap * 1.5)
         if invalid or gap_reset:
             history.clear()
             segment_start = candidate = confirmed = first_pass = None
             segment_points = []
+            segment_gaps = []
             candidate_model = None
             streak = 0
 
@@ -202,6 +243,8 @@ def replay(points: Iterable[Point], config: Config = Config()) -> Iterator[dict]
 
         if segment_start is None:
             segment_start = now
+        if gap is not None:
+            segment_gaps.append(gap)
         history.append((now, point))
         segment_points.append(point)
         cutoff = now - timedelta(minutes=2 * config.increment_window_min)
@@ -259,7 +302,10 @@ def replay(points: Iterable[Point], config: Config = Config()) -> Iterator[dict]
                         frame["first_pass_now"] = True
                 streak += 1
                 duration = minutes(now, candidate)
-                if streak >= config.confirm_points and duration >= config.confirm_duration_min:
+                required_points = config.confirm_points
+                if typical_gap is not None and typical_gap >= config.velocity_window_min:
+                    required_points = max(2, config.confirm_points - 1)
+                if streak >= required_points and duration >= config.confirm_duration_min:
                     confirmed = point.timestamp
                     candidate, candidate_model = _estimate_candidate(segment_points, confirmed, candidate)
                     frame["confirmed_now"] = True

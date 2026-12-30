@@ -1,0 +1,47 @@
+{
+  "algorithm_version": "algorithm-adapter-0.1.4",
+  "freeze_purpose": "second_independent_blind_test",
+  "freeze_status": "integration_version_frozen_not_final_acceptance",
+  "methods": {
+    "baseline": {
+      "method_code": "sliding_window_rate_baseline",
+      "method_version": "baseline-0.1.0",
+      "params": {
+        "windowMinutes": 6,
+        "baselineMinutes": 14,
+        "guardMinutes": 3,
+        "minWindowSamples": 4,
+        "minBaselineSamples": 5,
+        "rateRatioThreshold": 1.6,
+        "minAbsRateIncrease": 0.03,
+        "rateFloorMmMin": 0.02,
+        "persistence": 3
+      }
+    },
+    "dual": {
+      "method_code": "velocity_increment_persistence",
+      "method_version": "dual-0.1.3",
+      "params": {
+        "shortWindowMinutes": 5,
+        "incrementWindowMinutes": 10,
+        "minVelocitySamples": 4,
+        "minIncrementSamples": 6,
+        "minCoverage": 0.7,
+        "rateRatioThreshold": 1.4,
+        "incrementRatioThreshold": 1.35,
+        "velocityFloorMmMin": 0.02,
+        "incrementFloorMm": 0.2,
+        "persistence": 3,
+        "confirmDurationMinutes": 2,
+        "maxGapMinutes": 3
+      }
+    }
+  },
+  "time_semantics": {
+    "first_pass_at": "first_realtime_pass",
+    "candidate_at": "post_confirmation_onset_estimate",
+    "confirmed_at": "first_persistence_confirmation",
+    "failure_at": null,
+    "interval": null
+  }
+}

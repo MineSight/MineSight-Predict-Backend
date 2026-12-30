@@ -37,7 +37,7 @@ def test_frontend_meta_and_method_contract(client: TestClient) -> None:
     assert meta.json()["capabilities"]["sample_dataset"] is True
     assert meta.json()["capabilities"]["async_runs"] is False
     assert meta.json()["limits"]["max_upload_mb"] == 10
-    assert meta.json()["compatibility"]["algorithm_version"] == "algorithm-adapter-0.1.2"
+    assert meta.json()["compatibility"]["algorithm_version"] == "algorithm-adapter-0.1.4"
 
     methods = client.get("/api/v1/methods").json()
     by_id = {item["method_id"]: item for item in methods["methods"]}
@@ -45,7 +45,7 @@ def test_frontend_meta_and_method_contract(client: TestClient) -> None:
     assert by_id["baseline"]["is_enabled"] is True
     assert by_id["dual"]["is_enabled"] is True
     assert by_id["dual"]["default_params"]["persistence"] == 3
-    assert by_id["dual"]["method_version"] == "dual-0.1.2"
+    assert by_id["dual"]["method_version"] == "dual-0.1.3"
     assert by_id["baseline"]["method_version"] == "baseline-0.1.0"
     assert {item["key"] for item in by_id["dual"]["param_schema"]} >= {
         "shortWindowMinutes",
@@ -109,7 +109,7 @@ def test_frontend_run_trace_compare_export_and_baseline_support(
     assert first["method_id"] == "dual"
     assert first["method"] == "dual_criteria_persistence"
     assert first["method_code"] == "velocity_increment_persistence"
-    assert first["method_version"] == "dual-0.1.2"
+    assert first["method_version"] == "dual-0.1.3"
     assert first["region_id"] == "C"
     assert first["final_status"] == "accelerating"
     assert first["candidate_at"] == "2026-01-01T00:30:00+08:00"

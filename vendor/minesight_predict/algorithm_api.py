@@ -17,7 +17,7 @@ except ImportError:
     from minesight import Config, Point, run_region
     from baseline_adapter import run_baseline
 
-ALGORITHM_VERSION = "algorithm-adapter-0.1.3"
+ALGORITHM_VERSION = "algorithm-adapter-0.1.4"
 
 METHODS = {
     "baseline": {
@@ -34,7 +34,7 @@ METHODS = {
     },
     "dual": {
         "method_code": "velocity_increment_persistence",
-        "method_version": "dual-0.1.2",
+        "method_version": "dual-0.1.3",
         "method": "dual_criteria_persistence",
         "label": "速率比 + 位移增量比 + 持续性",
         "tag": "方法 B · 改进",

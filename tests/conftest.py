@@ -51,7 +51,7 @@ def create_sample_run(client: TestClient, dataset_id: str, **overrides) -> dict:
     payload = {
         "dataset_id": dataset_id,
         "method_code": "velocity_increment_persistence",
-        "method_version": "dual-0.1.2",
+        "method_version": "dual-0.1.3",
         "parameters": {},
     }
     payload.update(overrides)
