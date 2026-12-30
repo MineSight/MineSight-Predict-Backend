@@ -1,0 +1,14 @@
+region_id,timestamp,displacement_mm,quality,source
+B1-035,2026-11-01T00:00:00+08:00,-0.0033,ok,simulation_round1
+B1-035,2026-11-01T00:05:00+08:00,0.2525,ok,simulation_round1
+B1-035,2026-11-01T00:10:00+08:00,0.5034,ok,simulation_round1
+B1-035,2026-11-01T00:15:00+08:00,0.7509,ok,simulation_round1
+B1-035,2026-11-01T00:20:00+08:00,1.0000,ok,simulation_round1
+B1-035,2026-11-01T00:25:00+08:00,,missing,simulation_round1
+B1-035,2026-11-01T00:30:00+08:00,,missing,simulation_round1
+B1-035,2026-11-01T00:35:00+08:00,,missing,simulation_round1
+B1-035,2026-11-01T00:40:00+08:00,,missing,simulation_round1
+B1-035,2026-11-01T00:45:00+08:00,2.2516,ok,simulation_round1
+B1-035,2026-11-01T00:50:00+08:00,2.4958,ok,simulation_round1
+B1-035,2026-11-01T00:55:00+08:00,2.7458,ok,simulation_round1
+B1-035,2026-11-01T01:00:00+08:00,2.9886,ok,simulation_round1
